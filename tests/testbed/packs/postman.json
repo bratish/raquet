@@ -1,0 +1,84 @@
+{
+  "info": {
+    "_postman_id": "6f8f6d54-5d30-4d7f-9a64-8b94b63c0d1a",
+    "name": "Raquet Testbed Postman",
+    "description": "Requests for the local Raquet importer testbed API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/health"
+      }
+    },
+    {
+      "name": "List Users",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [{ "key": "token", "value": "testbed-token", "type": "string" }]
+        },
+        "url": "http://127.0.0.1:8765/users?page=1",
+        "cookie": [{ "name": "session", "value": "postman-session" }]
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Ada\"}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "http://127.0.0.1:8765/users"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "ada@example.com", "type": "text" },
+            { "key": "password", "value": "secret", "type": "text" }
+          ]
+        },
+        "url": "http://127.0.0.1:8765/login"
+      }
+    },
+    {
+      "name": "Upload",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "description", "value": "avatar", "type": "text" },
+            { "key": "file", "value": "avatar.png", "type": "text" }
+          ]
+        },
+        "url": "http://127.0.0.1:8765/upload"
+      }
+    },
+    {
+      "name": "GraphQL",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query User($id: ID!) { user(id: $id) { id } }",
+            "variables": "{\"id\":\"u_1\"}"
+          }
+        },
+        "url": "http://127.0.0.1:8765/graphql"
+      }
+    }
+  ]
+}

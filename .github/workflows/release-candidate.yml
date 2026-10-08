@@ -1,0 +1,201 @@
+name: Release candidate archives
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-audit --version 0.22.2 --locked
+      - run: cargo audit --deny warnings
+  archive:
+    needs: dependency-audit
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-musl
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_INCREMENTAL: "0"
+      # Rust supplies its musl runtime/startup objects. Jammy's musl-gcc specs
+      # mishandle -static-pie at final link; retain musl-gcc only for native C.
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER: cc
+      CC_x86_64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build tools
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: ${{ matrix.target }}
+      - name: Check Linux static-linker startup
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_linux_toolchain.py
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --target ${{ matrix.target }} --all-targets -- -D warnings
+      - run: cargo test --locked --target ${{ matrix.target }}
+      - run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - run: cargo package --locked --target ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Inspect native dependencies
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "macOS" ]]; then
+            otool -L "target/${{ matrix.target }}/release/raquet"
+          else
+            readelf -lW "target/${{ matrix.target }}/release/raquet"
+            readelf -dW "target/${{ matrix.target }}/release/raquet"
+          fi
+      - name: Package the tested binary
+        run: python3 scripts/package_release.py --target ${{ matrix.target }} --binary target/${{ matrix.target }}/release/raquet --output dist/candidate
+      - name: Test the extracted macOS release executable
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir dist/macos-smoke
+          tar -xzf dist/candidate/raquet-*-aarch64-apple-darwin.tar.gz --strip-components=1 -C dist/macos-smoke
+          RAQUET_TEST_BINARY="$PWD/dist/macos-smoke/raquet" cargo test --locked --test terminal_lifecycle
+      - name: Prepare compiler-free Linux smoke tests
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cargo test --release --locked --target x86_64-unknown-linux-musl --test terminal_lifecycle --no-run --message-format=json > dist/smoke-build.json
+          mkdir dist/smoke
+          tar -xzf dist/candidate/raquet-*-x86_64-unknown-linux-musl.tar.gz --strip-components=1 -C dist/smoke
+          python3 - <<'PY'
+          import json, pathlib, shutil
+          records = [json.loads(line) for line in pathlib.Path('dist/smoke-build.json').read_text().splitlines()]
+          binaries = [r['executable'] for r in records if r.get('reason') == 'compiler-artifact'
+                      and r['target']['name'] == 'terminal_lifecycle' and r['profile']['test'] and r.get('executable')]
+          assert len(binaries) == 1, binaries
+          shutil.copyfile(binaries[0], 'dist/smoke/terminal-tests')
+          pathlib.Path('dist/smoke/terminal-tests').chmod(0o755)
+          pathlib.Path('dist/smoke/resolv.conf').write_text('nameserver 127.0.0.1\noptions attempts:1 timeout:2\n')
+          PY
+      - name: Build Debian package and upgrade rehearsal
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          python3 scripts/package_deb.py --binary dist/smoke/raquet --output dist/debian
+          python3 scripts/package_deb.py --binary dist/smoke/raquet --output dist/debian-repeat
+          cmp dist/debian/*.deb dist/debian-repeat/*.deb
+          python3 scripts/package_deb.py --binary dist/smoke/raquet --revision 2 --output dist/debian-rehearsal
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: raquet-debian-amd64
+          path: dist/debian/*
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: debian-upgrade-rehearsal-only
+          path: dist/debian-rehearsal/*
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: linux-smoke-inputs
+          path: dist/smoke/*
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raquet-${{ matrix.target }}
+          path: dist/candidate/*
+          if-no-files-found: error
+          retention-days: 14
+
+  linux-runtime:
+    needs: archive
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:22.04', 'debian:12-slim', 'alpine:3.22']
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-smoke-inputs
+          path: dist/smoke
+      - name: Test the extracted executable without a toolchain
+        shell: bash
+        run: |
+          chmod +x dist/smoke/raquet dist/smoke/terminal-tests
+          docker pull "${{ matrix.image }}"
+          docker image inspect "${{ matrix.image }}" --format '{{json .RepoDigests}}'
+          docker run --rm --network none \
+            --user 65534:65534 --read-only --cap-drop ALL \
+            --security-opt no-new-privileges \
+            --sysctl net.ipv4.ip_unprivileged_port_start=0 \
+            --tmpfs /tmp:rw,exec,nosuid,nodev \
+            --mount "type=bind,source=$PWD/dist/smoke,target=/smoke,readonly" \
+            --mount "type=bind,source=$PWD/dist/smoke/resolv.conf,target=/etc/resolv.conf,readonly" \
+            -e RAQUET_TEST_BINARY=/smoke/raquet -e RAQUET_TEST_DNS=1 \
+            "${{ matrix.image }}" /bin/sh -ec '
+              cat /etc/os-release
+              test "$(id -u)" = 65534
+              for tool in cargo rustc cc python3; do
+                if command -v "$tool"; then
+                  echo "Unexpected build tool in runtime image: $tool" >&2
+                  exit 1
+                fi
+              done
+              /smoke/raquet --version
+              /smoke/raquet --help
+              exec /smoke/terminal-tests --test-threads=2
+            '
+
+  debian-install:
+    needs: archive
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:22.04', 'debian:12-slim']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raquet-debian-amd64
+          path: dist/debian
+      - uses: actions/download-artifact@v4
+        with:
+          name: debian-upgrade-rehearsal-only
+          path: dist/debian-rehearsal
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-smoke-inputs
+          path: dist/smoke
+      - name: Install, exercise, upgrade and remove the package
+        shell: bash
+        run: |
+          (cd dist/debian && sha256sum -c SHA256SUMS)
+          (cd dist/debian-rehearsal && sha256sum -c SHA256SUMS)
+          chmod +x dist/smoke/raquet dist/smoke/terminal-tests
+          docker pull "${{ matrix.image }}"
+          docker image inspect "${{ matrix.image }}" --format '{{json .RepoDigests}}'
+          initial=(dist/debian/*.deb)
+          upgrade=(dist/debian-rehearsal/*.deb)
+          test "${#initial[@]}" = 1 && test "${#upgrade[@]}" = 1
+          docker run --rm --security-opt no-new-privileges \
+            --mount "type=bind,source=$PWD/dist,target=/inputs,readonly" \
+            --mount "type=bind,source=$PWD/scripts/verify_deb_install.sh,target=/verify-deb.sh,readonly" \
+            -e RAQUET_DEB_TEST=1 "${{ matrix.image }}" \
+            bash /verify-deb.sh "/inputs/debian/${initial[0]##*/}" \
+            "/inputs/debian-rehearsal/${upgrade[0]##*/}" /inputs/smoke

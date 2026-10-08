@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Raquet Fixture API",
+    "description": {
+      "content": "Fixture collection used to verify Postman import behavior."
+    },
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://fixture.raquet.local"
+    },
+    {
+      "key": "token",
+      "value": "fixture-token"
+    },
+    {
+      "key": "session",
+      "value": "fixture-session"
+    }
+  ],
+  "cookie": [
+    {
+      "name": "session",
+      "value": "{{session}}"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Disabled",
+                "value": "should-not-import",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users"
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Ada\",\"source\":\"{{base_url}}\"}"
+            },
+            "url": "{{base_url}}/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "API Key Search",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "apikey",
+          "apikey": [
+            {
+              "key": "key",
+              "value": "api_key"
+            },
+            {
+              "key": "value",
+              "value": "{{token}}"
+            },
+            {
+              "key": "in",
+              "value": "query"
+            }
+          ]
+        },
+        "url": "{{base_url}}/search"
+      }
+    },
+    {
+      "name": "Form Login",
+      "request": {
+        "method": "POST",
+        "cookie": [
+          {
+            "name": "csrf",
+            "value": "csrf-token"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "ada@example.com"
+            },
+            {
+              "key": "password",
+              "value": "secret value"
+            },
+            {
+              "key": "disabled",
+              "value": "ignored",
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "query": [
+            {
+              "key": "next",
+              "value": "/dashboard"
+            },
+            {
+              "key": "ignored",
+              "value": "true",
+              "disabled": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

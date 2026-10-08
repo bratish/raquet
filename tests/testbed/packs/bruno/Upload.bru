@@ -1,0 +1,14 @@
+meta {
+  name: Upload
+}
+
+post {
+  url: http://127.0.0.1:8765/upload
+  body: multipart-form
+  auth: none
+}
+
+body:multipart-form {
+  description: avatar
+  file: avatar.png
+}

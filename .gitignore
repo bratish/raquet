@@ -1,0 +1,14 @@
+/target
+.idea
+.vscode
+.DS_Store
+
+raquet.log
+*.snap.new
+
+/dist/
+/.raquet/
+.env
+.env.*
+!.env.example
+__pycache__/

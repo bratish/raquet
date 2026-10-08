@@ -1,0 +1,24 @@
+meta {
+  name: Form Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://bruno.fixture.raquet.local/login
+  body: form-urlencoded
+  auth: none
+}
+
+params:query {
+  next: /dashboard
+}
+
+cookies {
+  csrf: csrf-token
+}
+
+body:form-urlencoded {
+  password: secret value
+  username: ada@example.com
+}

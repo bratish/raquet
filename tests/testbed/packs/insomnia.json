@@ -1,0 +1,89 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "resources": [
+    {
+      "_id": "wrk_testbed",
+      "_type": "workspace",
+      "name": "Raquet Testbed Insomnia"
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "Health",
+      "method": "GET",
+      "url": "http://127.0.0.1:8765/health",
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_users",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "List Users",
+      "method": "GET",
+      "url": "http://127.0.0.1:8765/users",
+      "authentication": { "type": "bearer", "token": "testbed-token" },
+      "parameters": [{ "name": "page", "value": "1" }],
+      "headers": [{ "name": "Cookie", "value": "session=insomnia-session" }],
+      "body": {}
+    },
+    {
+      "_id": "req_create",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "Create User",
+      "method": "POST",
+      "url": "http://127.0.0.1:8765/users",
+      "authentication": {},
+      "headers": [{ "name": "Content-Type", "value": "application/json" }],
+      "body": { "mimeType": "application/json", "text": "{\"name\":\"Ada\"}" }
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "Login",
+      "method": "POST",
+      "url": "http://127.0.0.1:8765/login",
+      "authentication": {},
+      "body": {
+        "mimeType": "application/x-www-form-urlencoded",
+        "params": [
+          { "name": "username", "value": "ada@example.com" },
+          { "name": "password", "value": "secret" }
+        ]
+      }
+    },
+    {
+      "_id": "req_upload",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "Upload",
+      "method": "POST",
+      "url": "http://127.0.0.1:8765/upload",
+      "authentication": {},
+      "body": {
+        "mimeType": "multipart/form-data",
+        "params": [
+          { "name": "description", "value": "avatar" },
+          { "name": "file", "value": "avatar.png" }
+        ]
+      }
+    },
+    {
+      "_id": "req_graphql",
+      "_type": "request",
+      "parentId": "wrk_testbed",
+      "name": "GraphQL",
+      "method": "POST",
+      "url": "http://127.0.0.1:8765/graphql",
+      "authentication": {},
+      "body": {
+        "mimeType": "application/graphql",
+        "text": "query User($id: ID!) { user(id: $id) { id } }"
+      }
+    }
+  ]
+}

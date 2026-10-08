@@ -1,0 +1,6 @@
+# Terminal snapshots preserve the width of each rendered row.
+tests/snapshots/*.snap whitespace=-blank-at-eol
+# Preserve the checksum-verified upstream source bytes on every platform.
+third-party/option-ext-0.2.0/** -text whitespace=-blank-at-eol
+third-party/native-notices/** -text whitespace=-blank-at-eol
+third-party/notices/** -text whitespace=-blank-at-eol

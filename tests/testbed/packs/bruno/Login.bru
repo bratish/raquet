@@ -1,0 +1,14 @@
+meta {
+  name: Login
+}
+
+post {
+  url: http://127.0.0.1:8765/login
+  body: form-urlencoded
+  auth: none
+}
+
+body:form-urlencoded {
+  username: ada@example.com
+  password: secret
+}

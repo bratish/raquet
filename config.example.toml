@@ -1,0 +1,30 @@
+# Copy to ~/.raquet/config.toml, or to the directory set by RAQUET_DATA_DIR.
+
+[app]
+timeout_seconds = 30
+max_response_size = 10485760
+history_size = 100
+default_url = ""
+
+[app.default_headers]
+Accept = "*/*"
+Content-Type = "application/json"
+# Host and Content-Length are calculated by the HTTP client.
+# Avoid putting credentials in a config file that will be shared.
+
+[theme]
+active_theme = "Dark Modern"
+use_nerd_fonts = false
+
+# Set active_theme to "My Theme" to use these overrides.
+[theme.custom_themes."My Theme"]
+name = "My Theme"
+
+[theme.custom_themes."My Theme".colors]
+focus = "#D79921"
+text_primary = "#EBDBB2"
+text_muted = "#928374"
+surface = "#282828"
+
+[theme.custom_themes."My Theme".styles]
+use_bold = true

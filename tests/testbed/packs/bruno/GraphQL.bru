@@ -1,0 +1,13 @@
+meta {
+  name: GraphQL
+}
+
+post {
+  url: http://127.0.0.1:8765/graphql
+  body: graphql
+  auth: none
+}
+
+body:graphql {
+  query User($id: ID!) { user(id: $id) { id } }
+}

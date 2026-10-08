@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "option-ext",
+  "version": "0.2.0",
+  "license": "MPL-2.0",
+  "archive": "https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate",
+  "archive_sha256": "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d",
+  "repository": "https://github.com/soc/option-ext.git",
+  "revision": "272f22fc9ea1ac6b08f01704af52c4ac338df4e2",
+  "files": {
+    "Cargo.toml.orig": "202b034590ddf9857aaa639982f7fa8d0b2d36abc4e8223b0211bcd104e34180",
+    "LICENSE.txt": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172",
+    "README.md": "4778f769203e879f816c7b8538f427dd542755fe2efde9ee2193815b199c8648",
+    "src/lib.rs": "5a0a1fb2ca896a06bcbc32024c8fe64be682170585be6313ba3ff2a87672d1fc",
+    "src/impl.rs": "2f0b6f0421c4d37b1a8f0412cf71e9720cb8c5ddcec61ac802474e40ab8a3f9b"
+  }
+}

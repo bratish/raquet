@@ -1,0 +1,124 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "resources": [
+    {
+      "_id": "wrk_fixture",
+      "_type": "workspace",
+      "name": "Raquet Insomnia Fixture"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_fixture",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "https://insomnia.fixture.raquet.local",
+        "token": "insomnia-token"
+      }
+    },
+    {
+      "_id": "grp_users",
+      "_type": "request_group",
+      "parentId": "wrk_fixture",
+      "name": "Users"
+    },
+    {
+      "_id": "req_list_users",
+      "_type": "request",
+      "parentId": "grp_users",
+      "name": "List Users",
+      "method": "GET",
+      "url": "{{ _.base_url }}/users",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "X-Disabled",
+          "value": "should-not-import",
+          "disabled": true
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ token }}"
+      },
+      "parameters": [
+        {
+          "name": "page",
+          "value": "1"
+        },
+        {
+          "name": "ignored",
+          "value": "true",
+          "disabled": true
+        }
+      ],
+      "cookies": [
+        {
+          "name": "session",
+          "value": "{{ token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_create_user",
+      "_type": "request",
+      "parentId": "grp_users",
+      "name": "Create User",
+      "method": "POST",
+      "url": "{{_.base_url}}/users",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ token }}"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"name\":\"Ada\",\"source\":\"{{ base_url }}\"}"
+      }
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "wrk_fixture",
+      "name": "Health",
+      "method": "GET",
+      "url": "{{ base_url }}/health",
+      "authentication": {
+        "type": "api_key",
+        "key": "api_key",
+        "value": "{{ token }}",
+        "in": "query"
+      }
+    },
+    {
+      "_id": "req_form_login",
+      "_type": "request",
+      "parentId": "wrk_fixture",
+      "name": "Form Login",
+      "method": "POST",
+      "url": "{{ base_url }}/login",
+      "body": {
+        "mimeType": "application/x-www-form-urlencoded",
+        "params": [
+          {
+            "name": "username",
+            "value": "ada@example.com"
+          },
+          {
+            "name": "password",
+            "value": "secret value"
+          }
+        ]
+      }
+    }
+  ]
+}

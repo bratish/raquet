@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "notice-supplement-not-release-clearance",
+  "cargo_lock_sha256": "68928831a9b9e6ddf2d33ee2e0452eb13206dbd400b069c5a8db94f5673b5105",
+  "files": [
+    {
+      "path": "aws-lc-rs/LICENSE",
+      "sha256": "b50b376e7d24a0598488b730c3034ffcd0b58dd36c0913a24b9903a3cfd04bf7",
+      "source": "crate:aws-lc-rs@1.18.1:LICENSE",
+      "archive_sha256": "b281d307588d634de920874890732659e2e7672f72b5e10e81badc1a8a83621e"
+    },
+    {
+      "path": "aws-lc-sys/LICENSE",
+      "sha256": "728536b4160e051f86d7c9c388f704866b3d512cd7df97ac3516c65279523c4e",
+      "source": "crate:aws-lc-sys@0.45.0:LICENSE",
+      "archive_sha256": "9bff6c3b54fad79a2e60b8102caf565819711497c1f5f092f49508e2f5c31b27"
+    },
+    {
+      "path": "aws-lc-sys/aws-lc-LICENSE",
+      "sha256": "977c541bd25ffe36975dde25c028c0cd15ddf3d08243983b58e8a6a3d9447523",
+      "source": "crate:aws-lc-sys@0.45.0:aws-lc/LICENSE",
+      "archive_sha256": "9bff6c3b54fad79a2e60b8102caf565819711497c1f5f092f49508e2f5c31b27"
+    },
+    {
+      "path": "aws-lc-sys/fiat-LICENSE",
+      "sha256": "43e358d7b6eb109d0f51f7b3a090fd82607965767c25fadee39e922475de2061",
+      "source": "crate:aws-lc-sys@0.45.0:aws-lc/third_party/fiat/LICENSE",
+      "archive_sha256": "9bff6c3b54fad79a2e60b8102caf565819711497c1f5f092f49508e2f5c31b27"
+    },
+    {
+      "path": "musl-1.2.5/COPYRIGHT",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "source": "https://musl.libc.org/releases/musl-1.2.5.tar.gz#musl-1.2.5/COPYRIGHT",
+      "archive_sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+    },
+    {
+      "path": "musl-1.2.5/musl-cve-2026-107891.diff",
+      "sha256": "0cf0090ab433e8f9ed08ae03a0c93aff557c1d3e347260f62a61a10281f5333b",
+      "source": "https://raw.githubusercontent.com/rust-lang/rust/0ef1bc386059596dada8fb65b50425aab2ea637a/src/ci/docker/scripts/musl-cve-2026-107891.diff"
+    },
+    {
+      "path": "musl-1.2.5/musl-cve-2026-40200.diff",
+      "sha256": "1ee29f64f9ca8e8ad7c349779d661ff6b52126a27575d3586981357a52c406fb",
+      "source": "https://raw.githubusercontent.com/rust-lang/rust/58cf8f9c35b355199727627d07ae34a4e2846d67/src/ci/docker/scripts/musl-cve-2026-40200.diff"
+    },
+    {
+      "path": "musl-1.2.5/musl-cve-2026-6042.diff",
+      "sha256": "444fa70e52ca158fb7d4bad560637790bbf8f72e80b82fff840dd66fa83091e3",
+      "source": "https://raw.githubusercontent.com/rust-lang/rust/58cf8f9c35b355199727627d07ae34a4e2846d67/src/ci/docker/scripts/musl-cve-2026-6042.diff"
+    },
+    {
+      "path": "rust/1.100.0-COPYRIGHT-library.html",
+      "sha256": "626556344c12679d7cab2c1aa2ce80de01937b62c2c88c62f0650a469be18799",
+      "source": "rust-distribution:1.100.0-x86_64-unknown-linux-gnu:share/doc/rust/COPYRIGHT-library.html"
+    },
+    {
+      "path": "rust/1.94.0-COPYRIGHT-library.html",
+      "sha256": "af70aaabed1b73e872f14f9130db37e09f3f4d73a5f7c598b9173697a5d2729f",
+      "source": "rust-distribution:1.94.0-x86_64-unknown-linux-gnu:share/doc/rust/COPYRIGHT-library.html"
+    },
+    {
+      "path": "rust/1.99.0-COPYRIGHT-library.html",
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27",
+      "source": "rust-distribution:1.99.0-aarch64-apple-darwin:share/doc/rust/COPYRIGHT-library.html"
+    },
+    {
+      "path": "rust/1.99.1-COPYRIGHT-library.html",
+      "sha256": "5647be074c8edf7339fd863055923a8fc80bc5610a8d4661ec3b767b9d392c27",
+      "source": "rust-distribution:1.99.1-x86_64-unknown-linux-gnu:share/doc/rust/COPYRIGHT-library.html"
+    },
+    {
+      "path": "rust/LICENSE-MIT",
+      "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
+      "source": "https://raw.githubusercontent.com/rust-lang/rust/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/LICENSE-MIT"
+    },
+    {
+      "path": "yaml/libyaml-LICENSE",
+      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
+      "source": "https://raw.githubusercontent.com/yaml/libyaml/2c891fc7a770e8ba2fec34fc6b545c672beb37e6/License"
+    },
+    {
+      "path": "yaml/serde_norway-LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "source": "crate:serde_norway@0.9.42:LICENSE-MIT",
+      "archive_sha256": "e408f29489b5fd500fab51ff1484fc859bb655f32c671f307dcd733b72e8168c"
+    },
+    {
+      "path": "yaml/unsafe-libyaml-norway-LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "source": "crate:unsafe-libyaml-norway@0.2.15:LICENSE-MIT",
+      "archive_sha256": "b39abd59bf32521c7f2301b52d05a6a2c975b6003521cbd0c6dc1582f0a22104"
+    }
+  ]
+}

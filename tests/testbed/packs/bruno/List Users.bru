@@ -1,0 +1,20 @@
+meta {
+  name: List Users
+}
+
+get {
+  url: http://127.0.0.1:8765/users
+  auth: bearer
+}
+
+params:query {
+  page: 1
+}
+
+cookies {
+  session: bruno-session
+}
+
+auth:bearer {
+  token: testbed-token
+}

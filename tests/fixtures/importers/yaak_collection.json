@@ -1,0 +1,140 @@
+{
+  "resources": {
+    "workspaces": [
+      {
+        "id": "wrk_fixture",
+        "model": "workspace",
+        "name": "Raquet Yaak Fixture",
+        "description": "Fixture export used to verify Yaak import behavior."
+      }
+    ],
+    "folders": [
+      {
+        "id": "fld_users",
+        "model": "folder",
+        "workspaceId": "wrk_fixture",
+        "name": "Users"
+      }
+    ],
+    "environments": [
+      {
+        "id": "env_local",
+        "model": "environment",
+        "workspaceId": "wrk_fixture",
+        "name": "Local",
+        "variables": {
+          "base_url": "https://yaak.fixture.raquet.local",
+          "token": "yaak-token"
+        }
+      }
+    ],
+    "httpRequests": [
+      {
+        "id": "req_list_users",
+        "model": "http_request",
+        "workspaceId": "wrk_fixture",
+        "folderId": "fld_users",
+        "name": "List Users",
+        "method": "GET",
+        "url": "https://yaak.fixture.raquet.local/users",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Accept",
+            "value": "application/json"
+          },
+          {
+            "enabled": false,
+            "name": "X-Disabled",
+            "value": "should-not-import"
+          }
+        ],
+        "authentication": {
+          "type": "bearer",
+          "token": "yaak-list-token"
+        },
+        "parameters": [
+          {
+            "enabled": true,
+            "name": "page",
+            "value": "1"
+          },
+          {
+            "enabled": false,
+            "name": "ignored",
+            "value": "true"
+          }
+        ],
+        "cookies": [
+          {
+            "enabled": true,
+            "name": "session",
+            "value": "yaak-session"
+          }
+        ]
+      },
+      {
+        "id": "req_create_user",
+        "model": "http_request",
+        "workspaceId": "wrk_fixture",
+        "folderId": "fld_users",
+        "name": "Create User",
+        "method": "POST",
+        "url": "https://yaak.fixture.raquet.local/users",
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "enabled": true,
+            "name": "Authorization",
+            "value": "Bearer yaak-token"
+          }
+        ],
+        "body": {
+          "text": "{\"name\":\"Ada\",\"role\":\"admin\"}",
+          "mimeType": "application/json"
+        }
+      },
+      {
+        "id": "req_health",
+        "model": "http_request",
+        "workspaceId": "wrk_fixture",
+        "name": "Health",
+        "method": "GET",
+        "url": "https://yaak.fixture.raquet.local/health",
+        "authentication": {
+          "type": "api_key",
+          "key": "api_key",
+          "value": "yaak-query-token",
+          "in": "query"
+        }
+      },
+      {
+        "id": "req_form_login",
+        "model": "http_request",
+        "workspaceId": "wrk_fixture",
+        "name": "Form Login",
+        "method": "POST",
+        "url": "https://yaak.fixture.raquet.local/login",
+        "body": {
+          "mimeType": "application/x-www-form-urlencoded",
+          "form": [
+            {
+              "enabled": true,
+              "name": "username",
+              "value": "ada@example.com"
+            },
+            {
+              "enabled": true,
+              "name": "password",
+              "value": "secret value"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

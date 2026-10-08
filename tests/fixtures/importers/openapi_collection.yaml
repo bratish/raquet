@@ -1,0 +1,64 @@
+openapi: 3.0.3
+info:
+  title: Raquet OpenAPI YAML Fixture
+  description: Fixture YAML document used to verify OpenAPI import behavior.
+servers:
+  - url: https://openapi-yaml.fixture.raquet.local/api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      tags:
+        - Users
+      operationId: listUsers
+      parameters:
+        - name: Accept
+          in: header
+          schema:
+            default: application/json
+        - name: limit
+          in: query
+          schema:
+            default: 25
+        - name: search
+          in: query
+    post:
+      tags:
+        - Users
+      summary: Create User
+      parameters:
+        - name: Authorization
+          in: header
+          example: Bearer openapi-yaml-token
+        - name: dryRun
+          in: query
+          example: true
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Ada
+              role: admin
+  /users/{id}:
+    delete:
+      tags:
+        - Users
+      operationId: deleteUser
+  /z-auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login
+      security: []
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            example:
+              username: ada@example.com
+              password: secret value

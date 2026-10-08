@@ -1,0 +1,109 @@
+{
+  "yaakSchema": 1,
+  "resources": {
+    "workspaces": [
+      {
+        "id": "wrk_testbed",
+        "model": "workspace",
+        "name": "Raquet Testbed Yaak",
+        "description": "Requests for the local Raquet importer testbed API."
+      }
+    ],
+    "environments": [],
+    "folders": [],
+    "grpcRequests": [],
+    "httpRequests": [
+      {
+        "id": "req_health",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 0,
+        "name": "Health",
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/health",
+        "urlParameters": [],
+        "headers": []
+      },
+      {
+        "id": "req_users",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 1,
+        "name": "List Users",
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/users",
+        "urlParameters": [{ "enabled": true, "name": "page", "value": "1" }],
+        "authenticationType": "bearer",
+        "authentication": { "token": "testbed-token" },
+        "headers": [{ "enabled": true, "name": "Cookie", "value": "session=yaak-session" }]
+      },
+      {
+        "id": "req_create",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 2,
+        "name": "Create User",
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/users",
+        "urlParameters": [],
+        "headers": [{ "enabled": true, "name": "Content-Type", "value": "application/json" }],
+        "bodyType": "application/json",
+        "body": { "mimeType": "application/json", "text": "{\"name\":\"Ada\"}" }
+      },
+      {
+        "id": "req_login",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 3,
+        "name": "Login",
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/login",
+        "urlParameters": [],
+        "headers": [{ "enabled": true, "name": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "bodyType": "application/x-www-form-urlencoded",
+        "body": {
+          "mimeType": "application/x-www-form-urlencoded",
+          "form": [
+            { "enabled": true, "name": "username", "value": "ada@example.com" },
+            { "enabled": true, "name": "password", "value": "secret" }
+          ]
+        }
+      },
+      {
+        "id": "req_upload",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 4,
+        "name": "Upload",
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/upload",
+        "urlParameters": [],
+        "headers": [{ "enabled": true, "name": "Content-Type", "value": "multipart/form-data" }],
+        "bodyType": "multipart/form-data",
+        "body": {
+          "mimeType": "multipart/form-data",
+          "form": [
+            { "enabled": true, "name": "description", "value": "avatar" },
+            { "enabled": true, "name": "file", "value": "avatar.png" }
+          ]
+        }
+      },
+      {
+        "id": "req_graphql",
+        "model": "http_request",
+        "workspaceId": "wrk_testbed",
+        "sortPriority": 5,
+        "name": "GraphQL",
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/graphql",
+        "urlParameters": [],
+        "headers": [{ "enabled": true, "name": "Content-Type", "value": "application/json" }],
+        "bodyType": "application/json",
+        "body": {
+          "mimeType": "application/json",
+          "text": "{\"query\":\"query User($id: ID!) { user(id: $id) { id } }\",\"variables\":{\"id\":\"u_1\"},\"operationName\":\"User\"}"
+        }
+      }
+    ]
+  }
+}

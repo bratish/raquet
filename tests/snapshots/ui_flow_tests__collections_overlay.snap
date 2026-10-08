@@ -1,0 +1,35 @@
+---
+source: tests/ui_flow_tests.rs
+assertion_line: 363
+expression: output
+---
+┌Raquet ^v─────────┐┌Collections───────────────────────────────────────────────────────────────────┐
+│> Collections     ││  Enter: open | R: run all | n: new | i: import | d: delete                   │
+│  Environments    ││▶ 1. Default Collection                                                       │
+│  History         ││                                                                              │
+│  Quit            ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+└──────────────────┘│                                                                              │
+┌Info──────────────┐│                                                                              │
+│Environment:      ││                                                                              │
+│`Default`         ││                                                                              │
+│                  ││                                                                              │
+│Use {{variable}}  ││                                                                              │
+└──────────────────┘│                                                                              │
+┌Events────────────┐│                                                                              │
+│Ready             ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+│                  ││                                                                              │
+└──────────────────┘└──────────────────────────────────────────────────────────────────────────────┘
+────────────────────────────────────────────────────────────────────────────────────────────────────
+:get                                                                                                
+Collections: [↑↓] Navigate | [Enter] Select/Load | [r] Run Req | [f] Run Folder | [R] Run All | [N]

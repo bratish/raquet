@@ -1,0 +1,59 @@
+openapi: 3.0.3
+info:
+  title: Raquet Testbed OpenAPI
+servers:
+  - url: http://127.0.0.1:8765
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /health:
+    get:
+      operationId: Health
+  /users:
+    get:
+      operationId: List Users
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            default: 1
+    post:
+      operationId: Create User
+      requestBody:
+        content:
+          application/json:
+            example:
+              name: Ada
+  /login:
+    post:
+      operationId: Login
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            example:
+              username: ada@example.com
+              password: secret
+  /upload:
+    post:
+      operationId: Upload
+      requestBody:
+        content:
+          multipart/form-data:
+            example:
+              description: avatar
+              file: avatar.png
+  /graphql:
+    post:
+      operationId: GraphQL
+      requestBody:
+        content:
+          application/json:
+            example:
+              query: "query User($id: ID!) { user(id: $id) { id } }"
+              variables:
+                id: u_1

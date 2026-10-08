@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raquet API Pack Testbed</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17211a;
+        --muted: #5f6f63;
+        --paper: #fbf8ef;
+        --card: #ffffff;
+        --line: #d6cdb8;
+        --accent: #9b4d1b;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at 20% 10%, #f2d7a3 0, transparent 28rem),
+          linear-gradient(135deg, #fbf8ef, #e9efe2);
+        color: var(--ink);
+      }
+
+      main {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 56px 20px;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 8vw, 5.5rem);
+        line-height: 0.9;
+        margin: 0 0 18px;
+        letter-spacing: -0.06em;
+      }
+
+      p {
+        color: var(--muted);
+        font-size: 1.1rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      article {
+        background: color-mix(in srgb, var(--card) 86%, transparent);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 16px 40px rgb(50 42 28 / 10%);
+      }
+
+      code {
+        color: var(--accent);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Raquet API Pack Testbed</h1>
+      <p>
+        A stable contract for importer fixtures across Postman, Insomnia, OpenAPI, Bruno, and Yaak.
+        Keep fixture packs aligned to these routes before release.
+      </p>
+      <section class="grid" aria-label="API routes">
+        <article><code>GET /health</code><p>Plain health check.</p></article>
+        <article><code>GET /users?page=1</code><p>Query parameters, bearer auth, and cookies.</p></article>
+        <article><code>POST /users</code><p>JSON body and headers.</p></article>
+        <article><code>POST /login</code><p>Form URL encoded body.</p></article>
+        <article><code>POST /upload</code><p>Multipart text and file parts.</p></article>
+        <article><code>POST /graphql</code><p>GraphQL query, variables, and operation name.</p></article>
+      </section>
+    </main>
+  </body>
+</html>

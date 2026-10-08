@@ -1,0 +1,56 @@
+.TH RAQUET 1 "" "Raquet" "User Commands"
+.SH NAME
+raquet \- interactive terminal HTTP client
+.SH SYNOPSIS
+.B raquet
+.RB [ \-\-help " | " \-\-version ]
+.SH DESCRIPTION
+Raquet opens a keyboard-driven workspace for editing HTTP requests, inspecting
+responses, saving collections and switching environments. It needs an
+interactive terminal. It does not provide a headless request runner.
+.PP
+Press Enter in the URL field to edit it. Press Escape to finish editing,
+Tab to move between panels, and G to send. Press colon to enter a command;
+use :help for commands and :quit to exit.
+.PP
+Collection imports support a documented subset of Postman, Insomnia, Bruno,
+Yaak and OpenAPI. Review requests before sending them. Running a collection
+sends its requests; it is not a dry run or an assertion runner.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print startup help and exit.
+.TP
+.BR \-V ", " \-\-version
+Print the application version and exit.
+.SH ENVIRONMENT
+.TP
+.B RAQUET_DATA_DIR
+Override the default data directory. Use a temporary directory for testing.
+.TP
+.B RUST_LOG
+Enable opt-in logging. Logs can contain sensitive information; protect them.
+.TP
+.BR SSL_CERT_FILE ", " SSL_CERT_DIR
+Select Linux CA certificate inputs instead of the default system store.
+The shared client requires trust roots even for plain HTTP initialization.
+Missing roots cause requests to fail. Restart after changing trust inputs.
+Certificate verification is not bypassed.
+.SH FILES
+.TP
+.B ~/.raquet/
+Default directory for config.toml, collections.json, environments.json and
+history.json. These files are plaintext and can contain credentials.
+Keep backups and do not use multiple concurrent writers to one directory.
+.TP
+.B /usr/share/doc/raquet/
+README, command reference, theme documentation, example configuration and
+copyright notice. The example is not installed as a global configuration.
+.SH NOTES
+The amd64 Linux executable is statically linked. CA certificate data is a
+separate runtime requirement. Clipboard access can be unavailable over SSH.
+Package removal does not remove user collections or configuration.
+.SH SEE ALSO
+.UR https://raquet.in
+Raquet project website
+.UE

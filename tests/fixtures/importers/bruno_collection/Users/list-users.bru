@@ -1,0 +1,27 @@
+meta {
+  name: List Users
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://bruno.fixture.raquet.local/users
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+params:query {
+  page: 1
+}
+
+cookies {
+  session: bruno-session
+}
+
+auth:bearer {
+  token: bruno-list-token
+}
