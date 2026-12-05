@@ -669,6 +669,62 @@ fn openapi_import_preserves_path_and_method_order() {
     );
 }
 
+fn import_openapi_path(path: &str, item: serde_json::Value) -> anyhow::Result<Collection> {
+    let doc = serde_json::json!({
+        "openapi": "3.0.3",
+        "info": {"title": "Catalog", "version": "1"},
+        "servers": [{"url": "https://example.invalid"}],
+        "paths": {(path): item}
+    });
+    importers::parse_from_str(ImportFormat::OpenApi, &doc.to_string())
+}
+
+#[test]
+fn openapi_query_override_keeps_same_named_path_and_header_parameters() {
+    let collection = import_openapi_path("/items/{id}", serde_json::json!({
+        "parameters": [
+            {"in": "path", "name": "id", "required": true, "schema": {"type": "string"}, "example": "shelf/A"},
+            {"in": "query", "name": "id", "schema": {"type": "string"}, "example": "all"},
+            {"in": "header", "name": "id", "schema": {"type": "string"}, "example": "catalog"}
+        ],
+        "get": {"parameters": [
+            {"in": "query", "name": "id", "schema": {"type": "string"}, "example": "one"}
+        ]}
+    })).unwrap();
+    let request = &request_at(&collection, 0).request;
+    assert_eq!(
+        request.url,
+        "https://example.invalid/items/shelf%2FA?id=one"
+    );
+    assert_eq!(request.headers["id"], "catalog");
+}
+
+#[test]
+fn openapi_explicit_false_zero_and_empty_examples_override_schema_defaults() {
+    let collection = import_openapi_path("/items", serde_json::json!({"get": {"parameters": [
+        {"in": "query", "name": "archived", "schema": {"type": "boolean", "default": true}, "example": false},
+        {"in": "query", "name": "page", "schema": {"type": "integer", "default": 1}, "example": 0},
+        {"in": "query", "name": "search", "schema": {"type": "string", "default": "all"}, "example": ""}
+    ]}})).unwrap();
+    assert_eq!(
+        request_at(&collection, 0).request.url,
+        "https://example.invalid/items?archived=false&page=0&search="
+    );
+}
+
+#[test]
+fn openapi_rejects_duplicate_header_parameters_with_different_casing() {
+    let item = serde_json::json!({"get": {"parameters": [
+        {"in": "header", "name": "X-Region", "schema": {"type": "string"}, "example": "east"},
+        {"in": "header", "name": "x-region", "schema": {"type": "string"}, "example": "west"}
+    ]}});
+    let err = import_openapi_path("/items", item).unwrap_err();
+    assert!(
+        err.to_string().contains("Duplicate OpenAPI parameter"),
+        "{err:#}"
+    );
+}
+
 #[test]
 fn imports_openapi_yaml_fixture_from_string() {
     let collection = importers::parse_from_str(ImportFormat::OpenApi, openapi_yaml_fixture())
