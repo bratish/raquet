@@ -28,6 +28,12 @@ Print the application version and exit.
 .B RAQUET_DATA_DIR
 Override the default data directory. Use a temporary directory for testing.
 .TP
+.B RAQUET_CLIPBOARD
+Select a clipboard mode: auto (default), native, terminal, or off.
+In auto mode, Raquet uses terminal copy over SSH. The terminal must allow
+OSC 52 clipboard writes. Use off to disable Raquet's clipboard access;
+you can still paste text with the terminal's own shortcut.
+.TP
 .B RUST_LOG
 Enable opt-in logging. Logs can contain sensitive information; protect them.
 .TP
