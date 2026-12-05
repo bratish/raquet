@@ -131,9 +131,12 @@ def make_deb(root, binary, output, revision="1", epoch=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--binary", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     epilog="Set SOURCE_DATE_EPOCH to the source commit's Unix timestamp.")
+    parser.add_argument("--binary", type=Path, required=True,
+                        help="Stripped, static x86_64 Linux raquet executable")
+    parser.add_argument("--output", type=Path, required=True,
+                        help="New directory for the .deb and SHA256SUMS; must not already exist")
     parser.add_argument("--revision", default="1", help="Positive Debian packaging revision")
     args = parser.parse_args()
     try:

@@ -286,8 +286,10 @@ def make_archive(root, binary, target, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=TARGETS, required=True)
-    parser.add_argument("--binary", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--binary", type=Path, required=True,
+                        help="Built raquet executable for the selected target; must run on this host")
+    parser.add_argument("--output", type=Path, required=True,
+                        help="New directory for the archive and SHA256SUMS; must not already exist")
     args = parser.parse_args()
     try:
         print(make_archive(ROOT, args.binary, args.target, args.output))
