@@ -1,4 +1,13 @@
 /// Editing positions count Unicode scalar values, not UTF-8 bytes.
+/// A position past the last character maps to the end of the string.
+///
+/// ```
+/// use raquet::utils::text::byte_index;
+///
+/// let text = "café!";
+/// assert_eq!(&text[byte_index(text, 4)..], "!");
+/// assert_eq!(byte_index(text, 10), text.len());
+/// ```
 pub fn byte_index(text: &str, position: usize) -> usize {
     text.char_indices()
         .nth(position)
