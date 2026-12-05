@@ -2,7 +2,9 @@
 
 [app]
 timeout_seconds = 30
+# Bytes after decompression (10 MiB).
 max_response_size = 10485760
+# Set to 0 to stop recording new requests without deleting existing history.
 history_size = 100
 default_url = ""
 
