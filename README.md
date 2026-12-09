@@ -17,7 +17,22 @@ You can keep editing or browsing while a request is in flight. Raquet verifies H
 
 ## Install
 
-For now, build 0.2.0 from source. You’ll need a stable [Rust toolchain](https://www.rust-lang.org/tools/install) and your platform’s native build tools. Homebrew for Apple Silicon and a signed APT repository for Debian and Ubuntu amd64 are planned. We’ll add the commands once we’ve tested the public packages.
+On an Apple Silicon Mac, install from the [Homebrew tap](https://github.com/bratish/homebrew-tap):
+
+```sh
+brew install bratish/tap/raquet
+raquet --version
+```
+
+Homebrew uses a prebuilt package on compatible Apple Silicon Macs running macOS 15 or newer. You don’t need Rust or LLVM for that install. If Homebrew proposes installing either, it has selected the source build instead. This tap does not support Intel Macs.
+
+If you already have [Rust](https://www.rust-lang.org/tools/install) and your platform’s native build tools, you can install [Raquet 0.2.0 from crates.io](https://crates.io/crates/raquet/0.2.0):
+
+```sh
+cargo install --locked --version 0.2.0 raquet
+```
+
+The signed APT repository for Debian and Ubuntu amd64 isn’t live yet. To build from a checkout instead:
 
 ```sh
 git clone https://github.com/bratish/raquet.git
@@ -38,8 +53,7 @@ Use `raquet --help` for startup options and `raquet --version` for the installed
 
 The Linux x86_64 release target is `x86_64-unknown-linux-musl`. Its executable is
 statically linked: it does not require an installed Rust runtime, OpenSSL, musl,
-or a particular glibc version. The planned Mac formula builds from source;
-there’s no standalone Mac download for this release.
+or a particular glibc version.
 
 The request client still needs a CA certificate store, including when sending
 plain HTTP: trust is initialized when the shared client is created. Raquet uses
