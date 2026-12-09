@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "notice-supplement-not-release-clearance",
-  "cargo_lock_sha256": "68928831a9b9e6ddf2d33ee2e0452eb13206dbd400b069c5a8db94f5673b5105",
+  "cargo_lock_sha256": "b5a708ec44d7ec828c98769491c8fb7c28ff7fe280ef69d24b9e537a22794884",
   "files": [
     {
       "path": "aws-lc-rs/LICENSE",

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "cargo_lock_sha256": "68928831a9b9e6ddf2d33ee2e0452eb13206dbd400b069c5a8db94f5673b5105",
-  "bundle_sha256": "02d59e4bc9fb061b532ce4b5a780c8774bb5c838f242c010b51ab79cafd4f2e1",
+  "cargo_lock_sha256": "b5a708ec44d7ec828c98769491c8fb7c28ff7fe280ef69d24b9e537a22794884",
+  "bundle_sha256": "3bc08609a7421e1e3bdb9264be6a35e6f637633ae94e5d85e6e52531b0a34b51",
   "scope": "macOS arm64 and Linux musl x86_64; includes build, excludes dev dependencies",
   "packages": [
     {
@@ -12699,10 +12699,10 @@
     },
     {
       "name": "serde",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
-      "archive_sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
-      "source": "crate:serde@1.0.229",
+      "archive_sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+      "source": "crate:serde@1.0.230",
       "files": [
         {
           "path": "LICENSE-APACHE",
@@ -12718,10 +12718,10 @@
     },
     {
       "name": "serde_core",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
-      "archive_sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
-      "source": "crate:serde_core@1.0.229",
+      "archive_sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+      "source": "crate:serde_core@1.0.230",
       "files": [
         {
           "path": "LICENSE-APACHE",
@@ -12737,10 +12737,10 @@
     },
     {
       "name": "serde_derive",
-      "version": "1.0.229",
+      "version": "1.0.230",
       "declared_license": "MIT OR Apache-2.0",
-      "archive_sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
-      "source": "crate:serde_derive@1.0.229",
+      "archive_sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+      "source": "crate:serde_derive@1.0.230",
       "files": [
         {
           "path": "LICENSE-APACHE",

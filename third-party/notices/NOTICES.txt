@@ -28018,8 +28018,8 @@ DEALINGS IN THE SOFTWARE.
 
 
 ==============================================================================
-serde@1.0.229 — declared MIT OR Apache-2.0
-crate:serde@1.0.229
+serde@1.0.230 — declared MIT OR Apache-2.0
+crate:serde@1.0.230
 
 Sources: LICENSE-APACHE
 
@@ -28229,8 +28229,8 @@ DEALINGS IN THE SOFTWARE.
 
 
 ==============================================================================
-serde_core@1.0.229 — declared MIT OR Apache-2.0
-crate:serde_core@1.0.229
+serde_core@1.0.230 — declared MIT OR Apache-2.0
+crate:serde_core@1.0.230
 
 Sources: LICENSE-APACHE
 
@@ -28440,8 +28440,8 @@ DEALINGS IN THE SOFTWARE.
 
 
 ==============================================================================
-serde_derive@1.0.229 — declared MIT OR Apache-2.0
-crate:serde_derive@1.0.229
+serde_derive@1.0.230 — declared MIT OR Apache-2.0
+crate:serde_derive@1.0.230
 
 Sources: LICENSE-APACHE
 
