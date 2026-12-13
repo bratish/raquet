@@ -32,7 +32,9 @@ If you already have [Rust](https://www.rust-lang.org/tools/install) and your pla
 cargo install --locked --version 0.2.0 raquet
 ```
 
-The signed APT repository for Debian and Ubuntu amd64 isn’t live yet. To build from a checkout instead:
+On Debian or Ubuntu amd64, [add Raquet’s signed APT source](https://github.com/bratish/raquet-apt#install) once, then run `sudo apt install raquet`. No Rust toolchain is needed.
+
+To build from a checkout instead:
 
 ```sh
 git clone https://github.com/bratish/raquet.git
@@ -69,9 +71,7 @@ the compiler-free runtime checks.
 
 ### Debian and Ubuntu packages
 
-The amd64 package installs `raquet` in `/usr/bin` and declares `ca-certificates`
-as a dependency. After obtaining a reviewed package and its matching checksum
-file, run these commands from the download directory:
+The [Raquet APT repository](https://github.com/bratish/raquet-apt#install) supplies the amd64 package and updates. Its signing fingerprint is `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`. The package installs `raquet` in `/usr/bin` and depends on `ca-certificates`. If you're installing a local package instead, run these commands from the directory containing the reviewed package and matching checksum file:
 
 ```sh
 sha256sum -c SHA256SUMS
