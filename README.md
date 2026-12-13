@@ -1,249 +1,137 @@
 # Raquet
 
-Raquet is an HTTP client for your terminal. I wrote it because I wanted to debug an API from inside a VM: send a request from that machine, see the response, change one header and try again. Over SSH, you get the same editor and the request goes out from the server.
+Raquet is a single Rust binary for editing, saving and rerunning HTTP requests on the machine you SSH into, with importers for a subset of the Postman, Insomnia, Bruno, Yaak and OpenAPI formats.
 
-If you already have a Postman collection, you can open it in Raquet and send just the request that’s failing. It also reads Insomnia, Bruno, Yaak and OpenAPI files. [See which parts of each format carry over](#import-collections).
+If an endpoint works on your laptop but fails inside a VM, run Raquet in the VM. You can load one saved request, change a header and inspect the response without switching back to a desktop client.
 
-[Watch a request from import to response](https://raquet.in/#demo) · [Install](#install) · [Try a request](#send-your-first-request) · [Commands](COMMANDS.md)
-
-## What you can do
-
-- Edit URLs, headers, and raw request bodies. Toggle individual headers without losing their values.
-- Inspect response status, duration, size, headers, cookies, and body.
-- Save requests in collections, switch environments, and return to requests through history.
-- Bring requests from Postman, Insomnia, Bruno, Yaak, or an OpenAPI document. Run a request, folder, or collection in order.
-
-You can keep editing or browsing while a request is in flight. Raquet verifies HTTPS certificates and lets you set a timeout and a response-size limit.
+| If you want to… | Which tool fits? |
+| --- | --- |
+| Send a one-off request or run checks in CI | Use curl, HTTPie or [xh](https://github.com/ducaale/xh) for shell commands, or [Hurl](https://hurl.dev/) for tests. Raquet needs an interactive terminal. |
+| Edit requests in a terminal | [Posting](https://posting.sh/), originally a Python TUI, uses `.posting.yaml` files you can keep alongside your code. Raquet keeps its collections in a local `collections.json`. |
+| Choose between Rust TUIs | [post-tui](https://github.com/raufendro-dev/post-tui#collection-import) imports collection JSON. Consider Raquet if you need one of the [formats below](#compatibility-limits), want to switch environments, or want to run just one folder. |
+| Work from `.http` files across protocols | [resterm](https://github.com/unkn0wn-root/resterm) works with request files and protocols such as HTTP, gRPC and WebSocket. Raquet works with saved HTTP requests. |
+| Keep a team's collection in Bruno, Insomnia or Postman | Keep editing the original there. Raquet imports a local copy of supported requests; changes don't sync back. |
 
 ## Install
 
-On an Apple Silicon Mac, install from the [Homebrew tap](https://github.com/bratish/homebrew-tap):
+On **Debian or Ubuntu (amd64)**, [add Raquet's signed APT source](https://github.com/bratish/raquet-apt#install) once. The project's signing fingerprint is `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`; you can also check it in the [release notes](https://github.com/bratish/raquet/releases/tag/v0.2.0).
+
+```sh
+sudo apt install raquet
+```
+
+On **Apple Silicon Macs**, the [Homebrew tap](https://github.com/bratish/homebrew-tap) has a prebuilt package for compatible systems running macOS 15 or newer. If Homebrew asks for Rust or LLVM, it has selected the source build. This tap doesn't support Intel Macs.
 
 ```sh
 brew install bratish/tap/raquet
-raquet --version
 ```
 
-Homebrew uses a prebuilt package on compatible Apple Silicon Macs running macOS 15 or newer. You don’t need Rust or LLVM for that install. If Homebrew proposes installing either, it has selected the source build instead. This tap does not support Intel Macs.
-
-If you already have [Rust](https://www.rust-lang.org/tools/install) and your platform’s native build tools, you can install [Raquet 0.2.0 from crates.io](https://crates.io/crates/raquet/0.2.0):
+With Rust and your platform's build tools, install the [published crate](https://crates.io/crates/raquet/0.2.0):
 
 ```sh
 cargo install --locked --version 0.2.0 raquet
 ```
 
-On Debian or Ubuntu amd64, [add Raquet’s signed APT source](https://github.com/bratish/raquet-apt#install) once, then run `sudo apt install raquet`. No Rust toolchain is needed.
-
-To build from a checkout instead:
+Or build from a checkout:
 
 ```sh
 git clone https://github.com/bratish/raquet.git
 cd raquet
 cargo install --path . --locked
-raquet
 ```
-
-To run directly from a checkout:
-
-```sh
-cargo run --locked
-```
-
-Use `raquet --help` for startup options and `raquet --version` for the installed version. Raquet needs an interactive terminal; it does not currently have a headless runner for shell scripts or CI jobs.
-
-### Linux release builds
-
-The Linux x86_64 release target is `x86_64-unknown-linux-musl`. Its executable is
-statically linked: it does not require an installed Rust runtime, OpenSSL, musl,
-or a particular glibc version.
-
-The request client still needs a CA certificate store, including when sending
-plain HTTP: trust is initialized when the shared client is created. Raquet uses
-the system trust store; minimal Linux images may need their distribution's
-`ca-certificates` package. Without any roots, requests fail with a builder error.
-For private APIs, install the organization's CA through the system's normal
-trust mechanism. On Linux, `SSL_CERT_FILE` and `SSL_CERT_DIR` can explicitly
-select certificate locations; these override the default store. Raquet does
-not disable verification when certificates are missing.
-
-See [Testing](UI_TESTING.md#static-linux-release-builds) for build commands and
-the compiler-free runtime checks.
-
-### Debian and Ubuntu packages
-
-The [Raquet APT repository](https://github.com/bratish/raquet-apt#install) supplies the amd64 package and updates. Its signing fingerprint is `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`. The package installs `raquet` in `/usr/bin` and depends on `ca-certificates`. If you're installing a local package instead, run these commands from the directory containing the reviewed package and matching checksum file:
-
-```sh
-sha256sum -c SHA256SUMS
-sudo apt install ./raquet_0.2.0-1_amd64.deb
-raquet --version
-raquet
-```
-
-Checksums detect changed downloads; obtain them from a trusted release source.
-To make a package from this checkout, follow the [Debian build instructions](UI_TESTING.md#debian-packages).
-
-Use `sudo apt remove raquet` to uninstall. Removal and purge leave your saved
-collections, environments, configuration and history in your data directory.
-The package includes `man raquet` and documentation in `/usr/share/doc/raquet/`;
-it does not install a global configuration or start a service.
-
-### Working in a remote shell
-
-Run Raquet on the machine you want to send requests from, in an interactive terminal session. Use a UTF-8 terminal with support for Unicode box drawing.
-
-Review saved requests before sending them, especially on production machines. Running a collection sends its requests; it is not a dry run.
-
-### Copy and paste
-
-Press `c` on a focused request/response field in normal mode to copy it. Text
-selection also supports copying. On a local desktop Raquet uses the native
-clipboard and keeps its connection alive for the session. On Linux this backend
-requires X11/XWayland; clipboard persistence after exiting depends on a clipboard
-manager. Native Wayland data-control support is not enabled in this build.
-
-Over SSH, copying sends an **OSC 52** request to your local terminal instead of
-trying to use the server's desktop clipboard. The terminal must support and allow
-clipboard writes. A “copy requested” message confirms the request was sent, not
-that the terminal accepted it. In tmux, its clipboard policy and outer-terminal
-capabilities also apply; see [tmux's clipboard guide](https://github.com/tmux/tmux/wiki/Clipboard).
-Raquet never queries your local clipboard through terminal escape sequences.
-
-For pasting, enter a text editor with `Enter`, or open the command bar with `:`,
-then use your terminal's paste shortcut (often `Ctrl+Shift+V` or `Cmd+V`). Bracketed
-paste is inserted as data and does not execute commands, send requests or save
-dialogs. Body pastes preserve newlines and tabs; single-line fields strip control
-characters. Terminals without bracketed-paste support send ordinary keystrokes,
-so do not assume that same protection there. `Ctrl+V`/`Cmd+V` received by Raquet
-can read the native clipboard locally; remote mode instead asks you to use your
-terminal's shortcut.
-
-`RAQUET_CLIPBOARD` selects the copy backend: `auto` (default: terminal when SSH
-markers are present, otherwise native with terminal fallback), `native`,
-`terminal`, or `off`. Set `terminal` explicitly when remote-session detection is
-not available. `off` disables application clipboard access, not text pasted by
-your terminal. Terminal copy rejects selections over 64 KiB; individual paste
-events over 1 MiB are rejected without editing the field. Terminals may impose
-smaller clipboard limits. These controls do not change terminal or tmux settings.
 
 ## Send your first request
 
-1. Try the [local test server](tests/testbed/README.md), or use an API you have permission to test. Press `Enter` in the URL field, type the address (for the test server, `http://127.0.0.1:8765/health`), then press `Esc`.
-2. Choose a method. GET, POST, PUT, DELETE, PATCH, HEAD, and OPTIONS are available.
-3. Add any headers or raw body before sending. In the headers panel, `n` adds a header, `Enter` edits it, and `Space` toggles it. In the body panel, `Enter` starts editing and `Esc` finishes; newlines are supported.
-4. Tab to Go and press `Enter`. Inspect the response panels and scroll with the arrow keys.
-5. Open Collections from the left navigation. Create a collection with `n` if you want to save the request for later.
+1. Open an interactive terminal on the machine that should make the request. Start Raquet there:
 
-Prefer commands? Press `:`, then `Ctrl+U` to clear the prefilled method and URL. For example:
+   ```sh
+   raquet
+   ```
 
-```text
-:get https://httpbin.org/get
-:save Default Collection
-:history
-:quit
-```
+2. On a fresh install, the URL field has focus and the method is GET. Press `Enter` and type `https://example.com/`, or use a read-only endpoint on your own service.
+3. Press `Esc` to finish editing the URL. The single-letter shortcuts now act on the request instead of typing into it.
+4. Press `g` for **Go**. Read the status and response body. To use the button instead, press `Tab` from the URL field to focus Go, then `Enter`.
+5. Press `a` for **Add**. Choose `Default Collection` with the arrow keys and press `Enter`. The saved request's name is its method and URL.
+6. From the URL field, press `Shift+Tab` to focus the left navigation. Select **Collections** and press `Enter`, then open `Default Collection` with `Enter`. On the saved request, `Enter` loads it without sending; lowercase `r` sends it again.
 
-The collection must exist before `save` can use it. HTTP commands send immediately with the current headers and body. They run inside Raquet, not in your shell, and do not accept curl flags. See [COMMANDS.md](COMMANDS.md) for the full reference.
+GET, POST, PUT, DELETE, PATCH, HEAD and OPTIONS are available in the method selector. To try the walkthrough entirely on loopback, start the [test server](tests/testbed/README.md) on the same machine and use `http://127.0.0.1:8765/health`. Its GET response contains `{"ok": true}`.
 
 ## Import collections
 
-Open Collections and press `i`, or enter this command:
+In the Collections list, press `i`, enter the path to an export and press `Enter`. Importing creates a local collection without sending anything. Open it with `Enter` and inspect a request before running it. Supported source variables are imported as environments; select the one you want before sending. If a collection or environment name already exists, Raquet keeps the original and numbers the new copy.
+
+For the command-bar route (`:import`), press `:` on the main screen, then `Ctrl+U` to clear the prefilled method and URL. Type one line below and press `Enter`. Paths are on the machine running Raquet; the first example works from the root of this checkout.
 
 ```text
-:import ~/Downloads/my-api.postman_collection.json
-:import bruno "~/Projects/My API"
-:import openapi ~/Downloads/openapi.yaml
+import tests/testbed/packs/postman.json
+import bruno "~/Projects/My API"
+import openapi ~/Downloads/openapi.yaml
 ```
-
-Paths can contain spaces; matching quotes are accepted. Importing a collection with an existing name creates a numbered copy, such as `My API (2)`, without overwriting your saved collection.
-
-Raquet detects the format, or you can name it explicitly:
-
-| Format | Input |
-| --- | --- |
-| Postman | v2-style collection JSON |
-| Insomnia | JSON export with a `resources` array |
-| Bruno | A `.bru` request or collection directory |
-| Yaak | JSON export with `resources.httpRequests` |
-| OpenAPI | OpenAPI 3.0.x or 3.1.x in JSON or YAML, plus a subset of Swagger 2.0 |
-
-The converters support a subset of each format. Imported requests can carry raw, URL-encoded form, text multipart, or GraphQL bodies. Folder paths become request-name prefixes such as `Users/Create`. The older `:importpostman` command still works.
-
-Supported source variables are imported as environments. Select the appropriate environment before sending. Existing collection and environment names get numbered copies rather than being overwritten. Some formats also resolve variables during conversion; Basic-auth credentials and encoded query values need their values then. Unresolved `{{variables}}` in URLs, headers, and bodies can use the active environment at send time.
-
-Inside a collection:
-
-| Key | Action |
-| --- | --- |
-| `Enter` | Load the selected request for editing |
-| `r` | Send the selected request |
-| `f` | Run its folder |
-| `R` | Run the whole collection |
-| `Esc` | Return to the collection list |
-
-Collection and folder runs are sequential. Their summaries count final 2xx/3xx responses as successes and 4xx/5xx responses or transport errors as failures. Completed requests enter history when history recording is enabled.
 
 ### Compatibility limits
 
-These are request converters, not replacements for the source applications' runtimes. Review imported requests before running them.
+These are converters, not full runtimes. Raquet doesn't execute scripts or assertions, handle OAuth login, or import local file uploads. The body editor accepts text; editing a structured body changes it to raw text. There is no form-table editor, WebSocket client or binary response download.
 
-- Scripts, assertions, OAuth login, external OpenAPI references, and imported local file uploads are not supported. Recognized unsupported execution settings are rejected. Nothing is sent during import.
-- Postman supports inherited Basic/Bearer/API-key auth and explicit `noauth`. Make authentication and headers explicit on Insomnia and Yaak requests; inherited settings are rejected. Import one Insomnia environment and one Yaak workspace at a time.
-- Native Yaak form and multipart requests need an enabled matching Content-Type header. Headerless or overridden form encoding, binary bodies, and native GraphQL body modes are rejected; plain JSON GraphQL payloads can be imported as raw requests. Requests cannot silently disappear because their link to the exported workspace is missing or mismatched.
-- For native Yaak exports, simple `${[ name ]}` variables work in URLs, header values and raw text bodies. Select the imported environment with `:environment <name>`; each supported child includes the workspace base values it inherits. A missing value stops the request. Computed/plugin expressions, folder-scoped environments and explicit transport overrides aren't supported. A disabled body stays empty, even if Yaak retained old text in the editor. A folder run visits child folders before direct requests; a collection run keeps export order.
-- If you imported Yaak collections using an earlier **development build** of 0.2.0, re-import the original exports before sending. Saved copies lack the information needed to reconstruct disabled bodies and scope. Importing again keeps the old collection under its existing name.
-- For OpenAPI, choose one absolute HTTP(S) server in the document. Raquet uses scalar path, query and header parameters. An operation can override a shared parameter. Supply a concrete example or schema default for a request body; Raquet won't invent one from its type. Complex parameter serialization, per-operation servers and external references are not supported. For Swagger 2.0, specify a host and one scheme; body parameters require an explicit JSON media type.
-- OpenAPI requests use the document's headers, without adding your configured default credentials. Supply the selected security scheme's named variable before sending; HTTP Basic expects an already base64-encoded `username:password`. Supply ordinary, **unescaped** path and query values: Raquet encodes each value separately. If you used an earlier 0.2 development build, reimport the original OpenAPI file to get these rules.
-- The body editor is a text editor. Editing an imported structured body converts it to raw text; there is no form-table or GraphQL-specific editor.
-- WebSockets, a headless collection runner, and binary response download/export are not implemented.
+| Format | What to export | What to watch for |
+| --- | --- | --- |
+| Postman | v2-style collection JSON | Supports inherited Basic, Bearer and API-key auth and explicit `noauth`. Some values, including Basic credentials and encoded query values, must be available at import. |
+| Insomnia | JSON export with a `resources` array | Export one environment at a time. Put auth and headers on each request; inherited settings are rejected. |
+| Bruno | A `.bru` request or a collection directory | For a collection, give Raquet the directory, not `bruno.json`. Nested folders become request-name prefixes such as `Users/Create`. |
+| Yaak | JSON with `resources.httpRequests`, one workspace at a time | Make auth and headers explicit. Simple `${[ name ]}` tokens work in URLs, header values and raw bodies. Child environments inherit workspace base values. Plugin expressions and folder-scoped environments aren't supported. |
+| OpenAPI / Swagger | OpenAPI 3.0.x or 3.1.x in JSON or YAML; a subset of Swagger 2.0 | Use one absolute HTTP(S) server (Swagger: one host and scheme). Local references and scalar path, query and header parameters work. External references, per-operation servers and complex parameter encodings don't. |
 
-Import files are limited to 16 MiB. Bruno directory traversal and OpenAPI reference expansion are also bounded; symlinked import files are rejected. Synthetic examples for all five formats are in [the example collections](tests/testbed/packs), with a [local test server](tests/testbed/README.md).
+<details>
+<summary>Body formats, variables and run order</summary>
 
-## Environments and cookies
+- Depending on the format, imports can carry raw text, URL-encoded fields, text multipart parts or GraphQL bodies. Native Yaak forms need an enabled, matching `Content-Type` header. A disabled body stays empty. Native Yaak binary and GraphQL modes aren't supported; a JSON GraphQL payload can be imported as raw text.
+- OpenAPI request bodies need a concrete example or schema default. Swagger body parameters need an explicit JSON media type. OpenAPI imports use the document's headers, without adding your configured default credentials. Use unescaped path and query values; Raquet encodes them. HTTP Basic security variables must already contain the base64-encoded `username:password`.
+- Imported folders appear as request-name prefixes. Folder and collection runs send real requests, one at a time. A Yaak folder run visits child folders before direct requests; running the whole collection keeps export order. The summary counts final 2xx and 3xx responses as successes. A redirect to a different scheme, host or port is shown rather than followed.
+- If you imported Yaak or OpenAPI files with an early 0.2 development build, reimport the originals before sending. Old saved copies may not preserve body state, variable scope or parameter encoding.
+- Import files must be regular files, not symlinks, and are limited to 16 MiB each. Bruno directory traversal and OpenAPI reference expansion have additional bounds. Try the [local examples for all five formats](tests/testbed/packs).
 
-Create an environment from the Environments panel with `n`. Press `Enter` on its name to activate it, or use `:environment Staging`. Use `Tab` to move between environments and their variables.
-
-Variables use `{{name}}` in URLs, headers, and bodies. For example, `:header Authorization=Bearer {{token}}` adds a header whose token is supplied by the active environment.
-
-Header names are case insensitive. In the headers panel, `d` or `Delete` removes a header. The HTTP client calculates Host and Content-Length when sending.
-
-Cookies are held in memory and sent to matching URLs. You can inspect, edit, and delete them from the response cookies panel. Cookies are not saved between launches, and cookies received during redirects may lack the path/domain details needed for editing.
-
-Raquet follows redirects within the same scheme, host and port. If any of those change, it shows the redirect response instead. Inspect its `Location` header before sending a new request; don't copy credentials to a different service unless you intend to. A 3xx in a batch isn't proof that the destination was reached.
+</details>
 
 ## Keyboard reference
 
-| Key | Action |
-| --- | --- |
-| `Tab` / `Shift+Tab` | Move between panels |
-| `Enter` | Edit or activate the selected item |
-| `Esc` | Finish editing or close a dialog |
-| Arrow keys | Navigate lists, move the cursor, or scroll |
-| `:` | Open the command bar |
-| `Ctrl+U` in the command bar | Clear the command |
-| Up / Down in the command bar | Browse this session's command history |
-| `c` on a focused panel | Copy its contents |
-| `m` on a headers/body/cookies panel | Toggle the enlarged view |
-| `:quit` | Exit |
+Shortcuts depend on focus. On the main screen, letters are shortcuts in normal mode; in a text field you're editing, they are input.
 
-Mouse clicks can focus panels and activate navigation, Go, and Add controls. Command history lasts for the current session. Tab completion and command chaining are not implemented.
+| Where | Key | Action |
+| --- | --- | --- |
+| Main screen | `Tab` / `Shift+Tab` | Move focus forward / back. |
+| Main screen | `u` / `h` / `r` | Edit the URL / focus request headers / edit the request body. |
+| URL or body editor | `Esc` | Finish editing. In the body, `Enter` inserts a newline. |
+| Method selector | `↑` / `↓`, `Enter` | Choose a method. Open the selector with `Enter` on the Method field. |
+| Main screen | `g` / `a` | Go (send) / Add the current request to a collection. |
+| Headers | `n` / `Enter` / `Space` / `d` | Add / edit / toggle / delete a header. |
+| Collections list | `n` / `i` / `Enter` | Create a collection / import a file or directory / open the selected collection. |
+| Requests in a collection | `Enter` / `r` / `f` / `R` | Load without sending / send the selection / run its folder / run the whole collection. `Esc` returns to the collection list. |
+| Main screen | `e` / `y` | Open environments / history. |
+| Environments | `Tab` / `n` / `Enter` | Switch between names and variables / create an entry in the focused list / activate the selected environment or edit the selected variable. |
+| Request or response field | `c` | Copy the focused field. In a headers, body or cookies panel, `m` toggles the enlarged view. |
+| Main screen | `:` / `q` | Open the command bar / quit. |
+| Command bar | `Ctrl+U`; `↑` / `↓` | Clear the line; browse this session's command history. |
+| Command bar | `Enter` / `Esc` | Run the command / cancel. |
+
+Use `{{name}}` in a URL, header value or body to substitute a value from the active environment. For example, set `base_url` in a Staging environment, activate it, then send `{{base_url}}/health`. In the command bar, HTTP commands send immediately. There is no command chaining or tab completion. See [the command reference](COMMANDS.md) for syntax and aliases.
+
+### Copy and paste
+
+On a desktop, Raquet uses the native clipboard; on Linux that requires X11 or XWayland. Over SSH, it asks your local terminal to copy via OSC 52. The terminal (and tmux, if present) must allow clipboard writes. Raquet doesn't read your clipboard over SSH in this mode. Paste with your terminal's usual shortcut while editing. Terminals that support bracketed paste insert text without executing it.
+
+Set `RAQUET_CLIPBOARD` to `auto` (default), `native`, `terminal` or `off`. Terminal copies are limited to 64 KiB and individual paste events to 1 MiB. Turning clipboard access off doesn't disable text pasted by the terminal.
 
 ## Configuration and data safety
 
-Raquet stores its data locally in `~/.raquet/`. Set `RAQUET_DATA_DIR` to use another directory.
+Raquet uses `~/.raquet/` by default. Set `RAQUET_DATA_DIR` to use another directory. **Saved data is unencrypted.** Headers, environment values and recorded responses can contain credentials. Keep the directory and its backups private. Avoid running two instances against the same directory; writes aren't coordinated between processes.
 
 | File | Contents |
 | --- | --- |
-| `config.toml` | Request defaults and theme settings |
-| `collections.json` | Saved and imported requests |
-| `environments.json` | Environments, variables, and active selection |
-| `history.json` | Previous requests and responses |
+| `config.toml` | Request defaults and theme. |
+| `collections.json` | Saved and imported requests. |
+| `environments.json` | Named variables and the active environment. |
+| `history.json` | Recorded requests and responses. |
 
-**Saved data is unencrypted and can contain credentials.** Keep it out of public repositories, avoid sharing unsanitized logs or exports, and back up the data directory before upgrading. Avoid running multiple instances against the same data directory because writes are not coordinated across processes.
-
-Upgrading from 0.1.0? Quit Raquet and copy the whole data directory somewhere private. Start 0.2.0 with `RAQUET_DATA_DIR` pointing to a **copy** and check a saved request and its headers. Opening an existing collection or config doesn’t rewrite it; the next save uses the new format. Old saved requests and history replay use their stored headers, without adding new configured defaults. If you need to go back to 0.1.0, quit and restore the untouched backup. Don’t open the converted files in 0.1.0.
-
-The default configuration is created on first launch:
+Raquet creates a config on first launch. This minimal `config.toml` uses the 0.2.0 defaults, including the built-in request headers (inherited when `app.default_headers` is omitted):
 
 ```toml
 [app]
@@ -252,38 +140,29 @@ max_response_size = 10485760
 history_size = 100
 default_url = ""
 
-[app.default_headers]
-Accept = "*/*"
-Content-Type = "application/json"
-
 [theme]
 active_theme = "Dark Modern"
 use_nerd_fonts = false
 ```
 
-The response-size limit covers streamed and decompressed bodies. Gzip, Brotli, and deflate responses are decoded automatically. Set `history_size = 0` to stop recording new history; existing history is not erased.
+The 10 MiB limit applies after decompression. Set `history_size = 0` to stop recording new requests without deleting old history. Session cookies aren't saved between launches. File logging is off unless you set `RUST_LOG`. See the [header and theme example](config.example.toml) or [theme settings](THEMING.md).
 
-Logging is off by default. Set `RUST_LOG=raquet=debug` to enable file logging in the data directory.
+Upgrading from 0.1.0? Quit Raquet and back up the whole data directory. Point `RAQUET_DATA_DIR` at a copy and check a saved request before using it. The next save writes the newer format. To roll back, restore the untouched backup.
 
-See [config.example.toml](config.example.toml) and [THEMING.md](THEMING.md) for settings and theme limitations. Disabling special font symbols does not make every widget ASCII-only.
+## Development
 
-## Development and contributions
-
-Raquet is written in Rust with Ratatui/Crossterm, Tokio, and Reqwest. Source lives in `src/`; integration tests and terminal snapshots live in `tests/`.
+The TUI key handlers live in [src/app/input.rs](src/app/input.rs), HTTP execution in [src/app/actions.rs](src/app/actions.rs), and format converters in [src/data/importers/](src/data/importers/). [tests/](tests/) contains the importer fixtures, loopback HTTP tests and terminal snapshots.
 
 ```sh
+cargo run --locked
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-cargo build --release --locked
 ```
 
-Tests use isolated data and local HTTP servers. [UI_TESTING.md](UI_TESTING.md) explains the snapshot workflow and release checks. CI is configured for Linux, macOS, and Windows; real-terminal checks are also needed for platform-dependent behavior.
-
-If something breaks, [open an issue](https://github.com/bratish/raquet/issues) with your Raquet version, OS, terminal and the steps that triggered it. For an import bug, a small collection with fake credentials is usually enough to reproduce it. Pull requests are welcome.
+See [UI_TESTING.md](UI_TESTING.md) for terminal checks, static Linux builds and Debian packaging. The static Linux executable still needs the system CA store, even for plain HTTP. The Debian package depends on `ca-certificates`.
 
 ## License
 
-Raquet is [MIT-licensed](LICENSE). Dependencies retain their own licences;
-see the [bundled MPL source and licence](third-party/README.md) for `option-ext`.
+Raquet is licensed under the [MIT License](LICENSE). Dependencies retain their own licenses. The [third-party bundle](third-party/README.md) includes dependency notices and the MPL-licensed source for `option-ext`.
