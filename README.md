@@ -14,11 +14,14 @@ If an endpoint works on your laptop but fails inside a VM, run Raquet in the VM.
 
 ## Install
 
-On **Debian or Ubuntu (amd64)**, [add Raquet's signed APT source](https://github.com/bratish/raquet-apt#install) once. The project's signing fingerprint is `3509 9045 C246 90C7 E073 E096 C4F3 711C D91D 965B`; you can also check it in the [release notes](https://github.com/bratish/raquet/releases/tag/v0.2.0).
+On **Debian or Ubuntu (amd64)**, download the package and install it from the current directory. No extra repository is needed:
 
 ```sh
-sudo apt install raquet
+curl -fLO https://bratish.github.io/raquet-apt/pool/main/r/raquet/raquet_0.2.0-1_amd64.deb
+sudo apt install ./raquet_0.2.0-1_amd64.deb
 ```
+
+Keep the `./`: it tells APT to use the downloaded file. For future versions, download a new package or [set up Raquet's signed repository](https://github.com/bratish/raquet-apt#apt-updates) to get updates through APT.
 
 On **Apple Silicon Macs**, the [Homebrew tap](https://github.com/bratish/homebrew-tap) has a prebuilt package for compatible systems running macOS 15 or newer. If Homebrew asks for Rust or LLVM, it has selected the source build. This tap doesn't support Intel Macs.
 
