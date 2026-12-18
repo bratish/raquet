@@ -394,13 +394,29 @@ fn validate_security(
 }
 
 fn parse_document_value(content: &str) -> Result<serde_json::Value> {
+    anyhow::ensure!(
+        content.len() as u64 <= super::MAX_IMPORT_BYTES,
+        "Import exceeds 16 MiB limit"
+    );
     if let Ok(value) = serde_json::from_str(content) {
         return Ok(value);
     }
 
-    let yaml: serde_yaml::Value =
-        serde_yaml::from_str(content).context("Invalid OpenAPI JSON or YAML document")?;
-    serde_json::to_value(yaml).context("Invalid OpenAPI YAML document")
+    read_yaml(content).context("Invalid OpenAPI JSON or YAML document")
+}
+
+pub(super) fn read_yaml(content: &str) -> Result<serde_json::Value> {
+    // Treat untyped examples as the previous reader did: importing "on" as
+    // true, or "001" as 1, would change the HTTP request. Never expand includes.
+    let options = serde_saphyr::options! {
+        strict_booleans: true,
+        leading_zero_numbers_as_strings: true,
+        underscored_numbers_as_strings: true,
+        merge_keys: serde_saphyr::MergeKeyPolicy::AsOrdinary,
+        reject_unsupported_tags: true,
+        with_snippet: false,
+    };
+    Ok(serde_saphyr::from_str_with_options(content, options)?)
 }
 
 fn resolve_local_refs(

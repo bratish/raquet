@@ -1,0 +1,437 @@
+---
+source: tests/openapi_reader.rs
+expression: "serde_json::to_string_pretty(&results).unwrap()"
+---
+[
+  {
+    "collection": {
+      "info": {
+        "description": "Fixture document used to verify OpenAPI import behavior.",
+        "name": "Raquet OpenAPI Fixture"
+      },
+      "requests": [
+        {
+          "Request": {
+            "name": "Health/checkHealth",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}"
+              },
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/health"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Users/listUsers",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}"
+              },
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/users?limit=50&search={{search}}"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Users/Create User",
+            "request": {
+              "body": "{\"name\":\"Ada\",\"role\":\"admin\"}",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}",
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/users"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Users/deleteUser",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {},
+              "method": "DELETE",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/users/{{id}}?api_key={{apiKeyQuery}}"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Auth/Login",
+            "request": {
+              "body": "password=secret+value&username=ada%40example.com",
+              "body_kind": {
+                "fields": [
+                  {
+                    "name": "password",
+                    "value": "secret value"
+                  },
+                  {
+                    "name": "username",
+                    "value": "ada@example.com"
+                  }
+                ],
+                "type": "form_url_encoded"
+              },
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/z-auth/login"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Uploads/Upload Avatar",
+            "request": {
+              "body": "--RAQUET_BOUNDARY\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\nProfile photo\r\n--RAQUET_BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"\r\n\r\navatar.png\r\n--RAQUET_BOUNDARY--\r\n",
+              "body_kind": {
+                "parts": [
+                  {
+                    "kind": "text",
+                    "name": "description",
+                    "value": "Profile photo"
+                  },
+                  {
+                    "kind": "text",
+                    "name": "file",
+                    "value": "avatar.png"
+                  }
+                ],
+                "type": "multipart"
+              },
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "multipart/form-data; boundary=RAQUET_BOUNDARY"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://openapi.fixture.raquet.local/api/z-uploads"
+            }
+          }
+        }
+      ]
+    },
+    "fixture": "openapi-json",
+    "warnings": []
+  },
+  {
+    "collection": {
+      "info": {
+        "description": "Fixture YAML document used to verify OpenAPI import behavior.",
+        "name": "Raquet OpenAPI YAML Fixture"
+      },
+      "requests": [
+        {
+          "Request": {
+            "name": "Users/listUsers",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}"
+              },
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "https://openapi-yaml.fixture.raquet.local/api/users?limit=25&search={{search}}"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Users/Create User",
+            "request": {
+              "body": "{\"name\":\"Ada\",\"role\":\"admin\"}",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}",
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://openapi-yaml.fixture.raquet.local/api/users?dryRun=true"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Users/deleteUser",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}"
+              },
+              "method": "DELETE",
+              "require_resolved_variables": true,
+              "url": "https://openapi-yaml.fixture.raquet.local/api/users/{{id}}"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Auth/Login",
+            "request": {
+              "body": "password=secret+value&username=ada%40example.com",
+              "body_kind": {
+                "fields": [
+                  {
+                    "name": "password",
+                    "value": "secret value"
+                  },
+                  {
+                    "name": "username",
+                    "value": "ada@example.com"
+                  }
+                ],
+                "type": "form_url_encoded"
+              },
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://openapi-yaml.fixture.raquet.local/api/z-auth/login"
+            }
+          }
+        }
+      ]
+    },
+    "fixture": "openapi-yaml",
+    "warnings": []
+  },
+  {
+    "collection": {
+      "info": {
+        "description": "",
+        "name": "Raquet Testbed OpenAPI"
+      },
+      "requests": [
+        {
+          "Request": {
+            "name": "GraphQL",
+            "request": {
+              "body": "{\"query\":\"query User($id: ID!) { user(id: $id) { id } }\",\"variables\":{\"id\":\"u_1\"}}",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/graphql"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Health",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {},
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/health"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Login",
+            "request": {
+              "body": "password=secret&username=ada%40example.com",
+              "body_kind": {
+                "fields": [
+                  {
+                    "name": "password",
+                    "value": "secret"
+                  },
+                  {
+                    "name": "username",
+                    "value": "ada@example.com"
+                  }
+                ],
+                "type": "form_url_encoded"
+              },
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/x-www-form-urlencoded"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/login"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Upload",
+            "request": {
+              "body": "--RAQUET_BOUNDARY\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\navatar\r\n--RAQUET_BOUNDARY\r\nContent-Disposition: form-data; name=\"file\"\r\n\r\navatar.png\r\n--RAQUET_BOUNDARY--\r\n",
+              "body_kind": {
+                "parts": [
+                  {
+                    "kind": "text",
+                    "name": "description",
+                    "value": "avatar"
+                  },
+                  {
+                    "kind": "text",
+                    "name": "file",
+                    "value": "avatar.png"
+                  }
+                ],
+                "type": "multipart"
+              },
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "multipart/form-data; boundary=RAQUET_BOUNDARY"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/upload"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "List Users",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Authorization": "Bearer {{bearerAuth}}"
+              },
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/users?page=1"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "Create User",
+            "request": {
+              "body": "{\"name\":\"Ada\"}",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "http://127.0.0.1:8765/users"
+            }
+          }
+        }
+      ]
+    },
+    "fixture": "testbed",
+    "warnings": []
+  },
+  {
+    "collection": {
+      "info": {
+        "description": "",
+        "name": "Alias and local reference"
+      },
+      "requests": [
+        {
+          "Request": {
+            "name": "GET /a",
+            "request": {
+              "body": null,
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {},
+              "method": "GET",
+              "require_resolved_variables": true,
+              "url": "https://api.example.test/a?page=0"
+            }
+          }
+        },
+        {
+          "Request": {
+            "name": "POST /b",
+            "request": {
+              "body": "{\"active\":false,\"count\":0,\"empty\":\"\",\"hex\":42,\"label\":\"001\",\"leading_zero\":\"001\",\"merged\":{\"<<\":{\"flavor\":\"black\"},\"id\":7},\"note\":\"tea & café\",\"on_word\":\"on\",\"underscores\":\"1_000\",\"upper_bool\":true,\"yes_word\":\"yes\"}",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://api.example.test/b?page=0"
+            }
+          }
+        }
+      ]
+    },
+    "fixture": "openapi-3.1",
+    "warnings": []
+  },
+  {
+    "collection": {
+      "info": {
+        "description": "",
+        "name": "Legacy"
+      },
+      "requests": [
+        {
+          "Request": {
+            "name": "POST /books/{id}",
+            "request": {
+              "body": "\"paperback\"",
+              "encode_url_parameters": true,
+              "exact_headers": true,
+              "headers": {
+                "Content-Type": "application/json"
+              },
+              "method": "POST",
+              "require_resolved_variables": true,
+              "url": "https://legacy.example.test/v1/books/a%20b"
+            }
+          }
+        }
+      ]
+    },
+    "fixture": "swagger-2.0",
+    "warnings": [
+      "Imported Swagger 2.0 document via OpenAPI compatibility conversion"
+    ]
+  }
+]

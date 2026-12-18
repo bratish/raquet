@@ -64,7 +64,8 @@ reqwest = { version = "0.13", default-features = false, features = ["rustls", "h
 anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0.157"
-serde_yaml = { package = "serde_norway", version = "0.9.42" }
+# Trial the version available in Debian sid. Imports only need deserialization.
+serde-saphyr = { version = "=2.1.1", default-features = false, features = ["deserialize"] }
 toml = "0.8"
 jiff = { version = "0.2.46", features = ["serde"] }
 uuid = { version = "1.4", features = ["v4"] }

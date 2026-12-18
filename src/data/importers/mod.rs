@@ -167,7 +167,11 @@ pub fn detect_format(path: &Path) -> Result<ImportFormat> {
 }
 
 pub fn detect_format_from_str(content: &str) -> Result<ImportFormat> {
-    if let Ok(yaml) = serde_yaml::from_str::<serde_yaml::Value>(content) {
+    anyhow::ensure!(
+        content.len() as u64 <= MAX_IMPORT_BYTES,
+        "Import exceeds 16 MiB limit"
+    );
+    if let Ok(yaml) = openapi::read_yaml(content) {
         if yaml.get("openapi").is_some() || yaml.get("swagger").is_some() {
             return Ok(ImportFormat::OpenApi);
         }
@@ -267,7 +271,7 @@ pub fn parse_bundle_from_str(format: ImportFormat, content: &str) -> Result<Impo
     );
     if format != ImportFormat::Bruno {
         let value: serde_json::Value = if format == ImportFormat::OpenApi {
-            serde_yaml::from_str(content).context("Invalid OpenAPI document")?
+            openapi::read_yaml(content).context("Invalid OpenAPI document")?
         } else {
             serde_json::from_str(content).context("Invalid import JSON")?
         };
