@@ -12,15 +12,11 @@ inventory, a legal clearance, or proof of the compiler used for a particular bin
 | --- | --- |
 | `aws-lc-rs/LICENSE` | aws-lc-rs 1.18.1's composite Apache/ISC notice. |
 | `aws-lc-sys/` | aws-lc-sys 0.45.0's packaged and vendored AWS-LC notices, plus Fiat's nested licence. Component-specific attributions and alternatives are retained. |
-| `yaml/` | serde_norway 0.9.42 and unsafe-libyaml-norway 0.2.15 licence files, plus the original libyaml licence from the exact source revision named by the translation. |
 | `musl-1.2.5/COPYRIGHT` | Upstream musl's overall licence, contributor list and description of per-file exceptions. This file refers to additional terms in upstream source files; it does not replace those terms. |
 | `musl-1.2.5/*.diff` | Original additional musl patches carried by Rust 1.99.1 and 1.100.0, including their authored commit headers and explanations. |
 | `rust/` | Original standard-library copyright reports from the Rust 1.94.0, 1.99.0, 1.99.1 and 1.100.0 distributions used during qualification, and Rust's MIT licence. The reports include their original third-party text and attribution. |
 
-The YAML translation identifies original libyaml revision
-[`2c891fc7a770e8ba2fec34fc6b545c672beb37e6`](https://github.com/yaml/libyaml/tree/2c891fc7a770e8ba2fec34fc6b545c672beb37e6).
-Its original notice includes the Ingy döt Net and Kirill Simonov attributions;
-the Rust crate's short licence file alone does not contain those lines.
+For the current YAML reader, see the [Cargo dependency notices](../notices/README.md).
 
 Rust standard-library reports cover more platforms/components than one Raquet
 binary necessarily contains. Earlier qualification used Rust 1.94.0/1.99.0;

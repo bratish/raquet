@@ -70,7 +70,7 @@ class DebianPackageTests(unittest.TestCase):
         self.assertIn(b"0.2.0-2", gzip.decompress(files[DEB.DOC_DIR + "/changelog.Debian.gz"]))
 
     def test_native_notice_omission_or_drift_blocks_debian(self):
-        path = self.root / PACKAGING.NOTICE_DIR / "yaml/libyaml-LICENSE"
+        path = self.root / PACKAGING.NOTICE_DIR / "aws-lc-sys/fiat-LICENSE"
         original = path.read_bytes()
         path.unlink()
         with self.assertRaisesRegex(ValueError, "Missing regular"):

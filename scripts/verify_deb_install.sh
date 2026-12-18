@@ -76,8 +76,7 @@ installed() {
   done
   for name in README.md manifest.json aws-lc-rs/LICENSE aws-lc-sys/LICENSE \
     aws-lc-sys/aws-lc-LICENSE aws-lc-sys/fiat-LICENSE \
-    yaml/serde_norway-LICENSE-MIT yaml/unsafe-libyaml-norway-LICENSE-MIT \
-    yaml/libyaml-LICENSE musl-1.2.5/COPYRIGHT rust/LICENSE-MIT \
+    musl-1.2.5/COPYRIGHT rust/LICENSE-MIT \
     rust/1.94.0-COPYRIGHT-library.html rust/1.99.0-COPYRIGHT-library.html \
     rust/1.99.1-COPYRIGHT-library.html musl-1.2.5/musl-cve-2026-6042.diff \
     musl-1.2.5/musl-cve-2026-40200.diff rust/1.100.0-COPYRIGHT-library.html \

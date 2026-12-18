@@ -1,12 +1,16 @@
 # Dependency and runtime notices
 
 [NOTICES.txt](NOTICES.txt) collects original licence files and attributed source
-comments for all 218 packages in the reviewed macOS-arm64/Linux-musl Cargo graph
+comments for all 228 packages in the reviewed macOS-arm64/Linux-musl Cargo graph
 (including Raquet and build dependencies, excluding dev-only dependencies).
 [manifest.json](manifest.json) records package versions, archive/file hashes,
 runtime source identities and the notice bundle hash. The existing
 [native supplement](../native-notices/README.md) and [MPL source](../README.md)
 remain part of the distribution.
+
+The OpenAPI reader's notices are in this collection. They include the inherited
+Chen Yuheng and Ethiraric licence files from granit-parser, its modification
+notice, and the WHATWG data licence shipped by encoding_rs.
 
 The collection retains compound and alternative licence texts, source notices,
 Unicode/data notices and the original inherited Objective-C MIT notice. Some

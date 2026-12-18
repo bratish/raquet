@@ -53,6 +53,6 @@ development `.gitignore`, are omitted; none is needed to build the source.
 This notice covers option-ext only. It is not a complete third-party licence
 inventory for Raquet.
 
-Additional original AWS-LC, YAML, musl and Rust runtime documents are supplied in
+Additional original AWS-LC, musl and Rust runtime documents are supplied in
 [native-notices/](native-notices/README.md), with their scope and remaining review
 limits stated there.

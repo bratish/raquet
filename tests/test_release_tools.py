@@ -327,9 +327,6 @@ class NativeNoticeTests(unittest.TestCase):
         prefix = PACKAGING.NOTICE_DIR + "/"
         for name in PACKAGING.NOTICE_FILES:
             self.assertTrue(files[prefix + name])
-        yaml = files[prefix + "yaml/libyaml-LICENSE"]
-        self.assertIn("Ingy döt Net".encode(), yaml)
-        self.assertIn(b"Kirill Simonov", yaml)
         self.assertIn(b"not the complete third-party", files[prefix + "README.md"])
         for version in ("1.94.0", "1.99.0", "1.99.1", "1.100.0"):
             self.assertIn(b"Copyright notices for The Rust Standard Library",
@@ -371,7 +368,7 @@ class NativeNoticeTests(unittest.TestCase):
                 PACKAGING.document_files(self.root)
 
     def test_symlinked_notice_is_rejected(self):
-        name = PACKAGING.NOTICE_DIR + "/yaml/libyaml-LICENSE"
+        name = PACKAGING.NOTICE_DIR + "/aws-lc-sys/fiat-LICENSE"
         path = self.root / name
         path.unlink()
         path.symlink_to(PACKAGING.ROOT / name)
@@ -401,7 +398,13 @@ class DistributionNoticeTests(unittest.TestCase):
                       b"Apache License v2.0 with LLVM Exceptions", b"compiler-builtins", b"musl-1.2.5"):
             self.assertIn(value, text)
         record = json.loads(files[PACKAGING.DISTRIBUTION_NOTICES + "/manifest.json"])
-        self.assertEqual(len(record["packages"]), 218)
+        self.assertEqual(len(record["packages"]), 228)
+        notices = {p["name"]: {f["path"] for f in p["files"]} for p in record["packages"]}
+        self.assertTrue({".licenses/ChenYuheng-MIT", ".licenses/ChenYuheng-Apache",
+                         ".licenses/Ethiraric-MIT", ".licenses/Ethiraric-Apache"} <= notices["granit-parser"])
+        self.assertIn("LICENSE-WHATWG", notices["encoding_rs"])
+        self.assertIn("LICENSE-MIT", notices["serde-saphyr"])
+        self.assertIn(b"Bourumir Wyngs", text)
         self.assertEqual(len(record["runtime_sources"]), 14)
         self.assertTrue(record["open_reviews"])
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "notice-supplement-not-release-clearance",
-  "cargo_lock_sha256": "b5a708ec44d7ec828c98769491c8fb7c28ff7fe280ef69d24b9e537a22794884",
+  "cargo_lock_sha256": "5f4afccdb1a0824cc92b8cf1f1645d9cde24a6b4582503ad863bf378a5fd3830",
   "files": [
     {
       "path": "aws-lc-rs/LICENSE",
@@ -72,23 +72,6 @@
       "path": "rust/LICENSE-MIT",
       "sha256": "b71bd43a069ca0641a9ecfe585ca7b3c53b5cc1608f8b68321168698e28b5ea1",
       "source": "https://raw.githubusercontent.com/rust-lang/rust/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/LICENSE-MIT"
-    },
-    {
-      "path": "yaml/libyaml-LICENSE",
-      "sha256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29",
-      "source": "https://raw.githubusercontent.com/yaml/libyaml/2c891fc7a770e8ba2fec34fc6b545c672beb37e6/License"
-    },
-    {
-      "path": "yaml/serde_norway-LICENSE-MIT",
-      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
-      "source": "crate:serde_norway@0.9.42:LICENSE-MIT",
-      "archive_sha256": "e408f29489b5fd500fab51ff1484fc859bb655f32c671f307dcd733b72e8168c"
-    },
-    {
-      "path": "yaml/unsafe-libyaml-norway-LICENSE-MIT",
-      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
-      "source": "crate:unsafe-libyaml-norway@0.2.15:LICENSE-MIT",
-      "archive_sha256": "b39abd59bf32521c7f2301b52d05a6a2c975b6003521cbd0c6dc1582f0a22104"
     }
   ]
 }

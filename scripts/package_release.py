@@ -40,8 +40,7 @@ for revision, begin_hash in (
         RUNTIME_SOURCES[f"https://raw.githubusercontent.com/rust-lang/llvm-project/{revision}/compiler-rt/{filename}"] = checksum
 NOTICE_FILES = (
     "aws-lc-rs/LICENSE", "aws-lc-sys/LICENSE", "aws-lc-sys/aws-lc-LICENSE",
-    "aws-lc-sys/fiat-LICENSE", "yaml/serde_norway-LICENSE-MIT",
-    "yaml/unsafe-libyaml-norway-LICENSE-MIT", "yaml/libyaml-LICENSE",
+    "aws-lc-sys/fiat-LICENSE",
     "musl-1.2.5/COPYRIGHT", "rust/LICENSE-MIT",
     "rust/1.94.0-COPYRIGHT-library.html", "rust/1.99.0-COPYRIGHT-library.html",
     "rust/1.99.1-COPYRIGHT-library.html",
@@ -119,7 +118,7 @@ def validate_distribution_notices(files, lock):
             raise ValueError("Duplicate, stale or empty distribution notice package")
         seen.add(identity)
     # This reviewed scope is lock-bound. A changed graph requires deliberate review.
-    if len(seen) != 218 or len(record["runtime_sources"]) != len(RUNTIME_SOURCES):
+    if len(seen) != 228 or len(record["runtime_sources"]) != len(RUNTIME_SOURCES):
         raise ValueError("Incomplete distribution notice coverage")
     runtime_seen = set()
     for runtime in record["runtime_sources"]:
