@@ -1,0 +1,8 @@
+raquet (0.2.0+git20261218.4551490+ds-1~exp1) UNRELEASED; urgency=medium
+
+  * Local packaging candidate from upstream revision 4551490.
+  * Build from Debian's packaged Rust crates, including the OpenAPI YAML
+    reader. Omit upstream's separate prebuilt-distribution source/notice
+    bundle from the repacked source archive.
+
+ -- Bratish Goswami <bratishgoswami@gmail.com>  Fri, 18 Dec 2026 12:00:00 +0000

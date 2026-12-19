@@ -1,0 +1,67 @@
+Source: raquet
+Section: net
+Priority: optional
+Maintainer: Bratish Goswami <bratishgoswami@gmail.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-cargo (>= 34),
+ cargo:native,
+ rustc:native,
+ librust-anyhow-1+default-dev,
+ librust-arboard-3-dev,
+ librust-base64-0.23+default-dev,
+ librust-crossterm-0.29+default-dev,
+ librust-dirs-6+default-dev,
+ librust-env-logger-0.11+humantime-dev (>= 0.11.11),
+ librust-env-logger-0.11+regex-dev,
+ librust-jiff-1+default-dev,
+ librust-jiff-1+serde-dev,
+ librust-libc-0.2+default-dev,
+ librust-log-0.4+default-dev,
+ librust-ratatui-0.30+crossterm-dev,
+ librust-ratatui-0.30+layout-cache-dev,
+ librust-reqwest-0.13+brotli-dev,
+ librust-reqwest-0.13+cookies-dev,
+ librust-reqwest-0.13+deflate-dev,
+ librust-reqwest-0.13+gzip-dev,
+ librust-reqwest-0.13+http2-dev,
+ librust-reqwest-0.13+rustls-dev,
+ librust-serde-1+default-dev,
+ librust-serde-1+derive-dev,
+ librust-serde-json-1+default-dev (>= 1.0.157),
+ librust-serde-saphyr-2.1.1+deserialize-dev,
+ librust-signal-hook-0.4+default-dev,
+ librust-tempfile-3+default-dev (>= 3.14),
+ librust-tokio-1+default-dev (>= 1.36),
+ librust-tokio-1+io-util-dev,
+ librust-tokio-1+macros-dev,
+ librust-tokio-1+net-dev,
+ librust-tokio-1+rt-multi-thread-dev,
+ librust-tokio-1+sync-dev,
+ librust-tokio-1+time-dev,
+ librust-toml-0.8+default-dev,
+ librust-unicode-width-0.1+default-dev,
+ librust-uuid-1+default-dev,
+ librust-uuid-1+v4-dev,
+ librust-flate2-1+default-dev,
+ librust-insta-1+default-dev (>= 1.34),
+ librust-rcgen-0.14+default-dev,
+ librust-tokio-rustls-0.26+ring-dev,
+ librust-tokio-rustls-0.26+tls12-dev,
+ tzdata <!nocheck>,
+Rules-Requires-Root: no
+Standards-Version: 4.7.3
+Homepage: https://raquet.in
+X-Cargo-Crate: raquet
+X-Cargo-Crate-Version: 0.2.0
+
+Package: raquet
+Architecture: linux-any
+Depends: ${misc:Depends}, ${shlibs:Depends}, ca-certificates
+Built-Using: ${cargo:Built-Using}
+Static-Built-Using: ${cargo:Static-Built-Using}
+Description: interactive HTTP client for the terminal
+ Raquet edits, saves and sends HTTP requests in a text user interface. It
+ can import a subset of Postman, Insomnia, Bruno, Yaak and OpenAPI
+ collections. Collections, environments and request history are stored
+ locally; no account or background service is required.

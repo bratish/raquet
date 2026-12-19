@@ -1,0 +1,21 @@
+Unsigned packaging rehearsal
+===========================
+
+The orig tarball is a snapshot, not the 0.2.0 crates.io release:
+
+    git archive --format=tar.gz --prefix=raquet-0.2.0+git20261218.4551490+ds/ \
+        -o raquet_0.2.0+git20261218.4551490+ds.orig.tar.gz \
+        45514902b045f3add05428f30b36d066dbc0f20d -- . ':(exclude)third-party'
+
+Extract that archive, copy this debian/ directory into the extracted root,
+and run dpkg-source -b on it from the parent directory. dpkg-source makes an
+unsigned 3.0 (quilt) .dsc. Do not reuse the crates.io archive as this orig.
+The public upstream lockfile in the orig is retained as provenance;
+dh-cargo resolves Debian's registry instead. No upstream Cargo credentials,
+APT signing keys, Debian uploader keys, or forwarded agents are needed.
+
+In a clean amd64 sid builder run sbuild -d unstable against the resulting
+.dsc. Use normal loopback and localhost resolution for the HTTP/TLS tests.
+The installed-cli autopkgtest is a separate smoke check of the installed
+binary; it is not the upstream Rust test suite. Production of a source
+package does not establish archive acceptance.

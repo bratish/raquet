@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+export CARGO_NET_OFFLINE = true
+export CARGO_INCREMENTAL = 0
+export CARGO_PROFILE_RELEASE_STRIP = none
+export INSTA_UPDATE = no
+
+%:
+	dh $@ --buildsystem=cargo
+
+override_dh_auto_test:
+	dh_auto_test -- test

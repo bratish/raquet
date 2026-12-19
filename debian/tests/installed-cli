@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export RAQUET_DATA_DIR="$AUTOPKGTEST_TMP/data"
+test -x /usr/bin/raquet
+test "$(/usr/bin/raquet --version)" = 'raquet 0.2.0'
+/usr/bin/raquet --help | grep -F -- '--version' >/dev/null
+test -f /usr/share/man/man1/raquet.1.gz
+test -s /usr/share/doc/raquet/copyright
