@@ -1,18 +1,8 @@
 # <img src="https://raquet.in/mark.svg" width="38" height="38" alt=""> Raquet
 
-Raquet is an HTTP client for your terminal, written in Rust and distributed as a single binary. If a request works on your laptop but fails inside a VM, SSH into the VM and try it there. Change a header, send the request again, and save it for next time.
-
-You can start with a URL or import requests from Postman, Insomnia, Bruno, Yaak and OpenAPI. The [compatibility table](#compatibility-limits) lists what carries over.
+Raquet is an HTTP client for your terminal. Send a request, inspect the response, and save it for later, or open a collection you already use. You can also run Raquet over SSH when you need to test an endpoint from a remote machine.
 
 [raquet.in](https://raquet.in/) · [Install](#install) · [Send your first request](#send-your-first-request) · [Import a collection](#import-collections)
-
-| If you want to… | Which tool fits? |
-| --- | --- |
-| Send a one-off request or run checks in CI | Use curl, HTTPie or [xh](https://github.com/ducaale/xh) for shell commands, or [Hurl](https://hurl.dev/) for tests. Raquet needs an interactive terminal. |
-| Edit requests in a terminal | [Posting](https://posting.sh/), originally a Python TUI, uses `.posting.yaml` files you can keep alongside your code. Raquet keeps its collections in a local `collections.json`. |
-| Choose between Rust TUIs | [post-tui](https://github.com/raufendro-dev/post-tui#collection-import) imports collection JSON. Raquet supports the [formats below](#compatibility-limits) and lets you switch environments or run just one folder. |
-| Work from `.http` files across protocols | [resterm](https://github.com/unkn0wn-root/resterm) works with request files and protocols such as HTTP, gRPC and WebSocket. Raquet works with saved HTTP requests. |
-| Keep a team's collection in Bruno, Insomnia or Postman | Keep editing the original there. Raquet imports a local copy of supported requests; changes don't sync back. |
 
 ## Install
 
@@ -47,7 +37,7 @@ cargo install --path . --locked
 
 ## Send your first request
 
-1. Open an interactive terminal on the machine that should make the request. Start Raquet there:
+1. Open a terminal on the machine that should make the request. Raquet runs interactively; there’s no headless mode for scripts or CI. Start it with:
 
    ```sh
    raquet
@@ -75,7 +65,7 @@ This sends the current body immediately. The test server echoes the name under `
 
 ## Import collections
 
-In the Collections list, press `i`, enter the path to an export and press `Enter`. Importing creates a local collection without sending anything. Open it with `Enter` and inspect a request before running it. Supported source variables are imported as environments; select the one you want before sending. If a collection or environment name already exists, Raquet keeps the original and numbers the new copy.
+In the Collections list, press `i`, enter the path to an export and press `Enter`. Importing creates a local copy without sending any requests. Edits in Raquet don’t sync back to the original. Open the collection with `Enter` and inspect a request before running it. Supported source variables are imported as environments; select the one you want before sending. If a collection or environment name already exists, Raquet keeps the original and numbers the new copy.
 
 To use `:import`, press `:` on the main screen, then `Ctrl+U` to clear the prefilled method and URL. Type one of these lines and press `Enter`. Raquet reads files on the machine where it’s running. The first example uses a file in this checkout; run it from the project root.
 
