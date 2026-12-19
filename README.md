@@ -1,14 +1,16 @@
-# Raquet
+# <img src="https://raquet.in/mark.svg" width="38" height="38" alt=""> Raquet
 
-Raquet is a single Rust binary for editing, saving and rerunning HTTP requests on the machine you SSH into, with importers for a subset of the Postman, Insomnia, Bruno, Yaak and OpenAPI formats.
+Raquet is an HTTP client for your terminal, written in Rust and distributed as a single binary. If a request works on your laptop but fails inside a VM, SSH into the VM and try it there. Change a header, send the request again, and save it for next time.
 
-If an endpoint works on your laptop but fails inside a VM, run Raquet in the VM. You can load one saved request, change a header and inspect the response without switching back to a desktop client.
+You can start with a URL or import requests from Postman, Insomnia, Bruno, Yaak and OpenAPI. The [compatibility table](#compatibility-limits) lists what carries over.
+
+[raquet.in](https://raquet.in/) · [Install](#install) · [Send your first request](#send-your-first-request) · [Import a collection](#import-collections)
 
 | If you want to… | Which tool fits? |
 | --- | --- |
 | Send a one-off request or run checks in CI | Use curl, HTTPie or [xh](https://github.com/ducaale/xh) for shell commands, or [Hurl](https://hurl.dev/) for tests. Raquet needs an interactive terminal. |
 | Edit requests in a terminal | [Posting](https://posting.sh/), originally a Python TUI, uses `.posting.yaml` files you can keep alongside your code. Raquet keeps its collections in a local `collections.json`. |
-| Choose between Rust TUIs | [post-tui](https://github.com/raufendro-dev/post-tui#collection-import) imports collection JSON. Consider Raquet if you need one of the [formats below](#compatibility-limits), want to switch environments, or want to run just one folder. |
+| Choose between Rust TUIs | [post-tui](https://github.com/raufendro-dev/post-tui#collection-import) imports collection JSON. Raquet supports the [formats below](#compatibility-limits) and lets you switch environments or run just one folder. |
 | Work from `.http` files across protocols | [resterm](https://github.com/unkn0wn-root/resterm) works with request files and protocols such as HTTP, gRPC and WebSocket. Raquet works with saved HTTP requests. |
 | Keep a team's collection in Bruno, Insomnia or Postman | Keep editing the original there. Raquet imports a local copy of supported requests; changes don't sync back. |
 
@@ -59,11 +61,23 @@ cargo install --path . --locked
 
 GET, POST, PUT, DELETE, PATCH, HEAD and OPTIONS are available in the method selector. To try the walkthrough entirely on loopback, start the [test server](tests/testbed/README.md) on the same machine and use `http://127.0.0.1:8765/health`. Its GET response contains `{"ok": true}`.
 
+### Send JSON with POST
+
+With the test server still running, press `r` on the main screen to edit the request body. Type `{"name":"Ada"}`, then press `Esc`. The default request headers already include `Content-Type: application/json`.
+
+Press `:` to open the command bar, then `Ctrl+U` to clear the prefilled line. Type the following **inside Raquet** and press `Enter`:
+
+```text
+post http://127.0.0.1:8765/users
+```
+
+This sends the current body immediately. The test server echoes the name under `received`; it doesn’t create a user.
+
 ## Import collections
 
 In the Collections list, press `i`, enter the path to an export and press `Enter`. Importing creates a local collection without sending anything. Open it with `Enter` and inspect a request before running it. Supported source variables are imported as environments; select the one you want before sending. If a collection or environment name already exists, Raquet keeps the original and numbers the new copy.
 
-For the command-bar route (`:import`), press `:` on the main screen, then `Ctrl+U` to clear the prefilled method and URL. Type one line below and press `Enter`. Paths are on the machine running Raquet; the first example works from the root of this checkout.
+To use `:import`, press `:` on the main screen, then `Ctrl+U` to clear the prefilled method and URL. Type one of these lines and press `Enter`. Raquet reads files on the machine where it’s running. The first example uses a file in this checkout; run it from the project root.
 
 ```text
 import tests/testbed/packs/postman.json
